@@ -130,6 +130,8 @@ body:has([data-a="tab:church"].on){background:linear-gradient(#312e81,#4c1d95 60
 body:has([data-a="tab:foro"].on){background:linear-gradient(#0e7490,#164e63) fixed}
 .nav button{flex:1 0 30%;padding:11px 2px;font-size:12px}button.side{--a:#5eead4;--b:#0d9488;--s:#115e59;color:#fff}button.side.on{--a:#ff7ab6;--b:#e0115f;--s:#7a0033}
 button.ava{background:none;border:0;box-shadow:none;padding:0;margin:0;flex:none}.quote{border-left:4px solid #8b5cf6;padding:4px 8px;opacity:.8;font-size:13px;text-align:left}.msg button:not(.ava){font-size:11px;padding:6px 10px}.perfil .row{justify-content:center}.perfil .pet{width:80px;height:80px}
+.k-wild{background:repeating-linear-gradient(115deg,#0000 0 26px,#1c0a0255 26px 34px),linear-gradient(#f59e0b,#b45309 55%,#14532d);color:#fff;border-color:#22c55e!important;box-shadow:0 0 22px #f59e0baa,inset 0 0 30px #052e16}.code{width:90%;height:70px;margin:6px}.perfil .row{flex-wrap:wrap}
+button.drop{display:block;width:100%;font-size:18px;--a:#c4b5fd;--b:#7c3aed;--s:#3b0764;color:#fff}
 </style>
 </head>
 <body>
@@ -526,15 +528,27 @@ L('M26 64Q0 60 2 34','#c98a2e',5)+F('M2 34l-9-12 13-2 7 10Z','#6e3a12')+L('M32 7
 +F('M58 48L48 36 62 34 58 16 74 24 80 6 88 22 104 12 102 32 116 36 104 48 114 62 98 64 100 82 84 74 74 86 70 70 56 74 64 60 50 56Z','#8a4a16')
 +C(83,46,22,22,'#e8b04a')+C(68,28,6,6,'#e8b04a')+C(99,28,6,6,'#e8b04a')+F('M84 46Q100 42 108 56Q104 70 90 68Q80 62 84 46Z','#f6dca6')+F('M98 50h11l-5 8Z','#4a2010')+l('M104 58v5q-6 4-11 0',K,2.2)+N(77,40,4)+N(94,39,4),
 // mantícora
-F('M42 58L12 6 18 26 2 16 12 36-8 34 14 50-2 56 40 68Z','#7a1420')+L('M22 70Q-12 56-4 26Q4 6 24 12','#8a5a1e',8)+F('M20 4L44 12 26 24Q34 12 20 4Z','#2a0a04')+F('M36 22q-5 8 0 9t0-9Z','#9dff3a')
-+L('M34 78L28 106M72 78L78 106','#8a4a1e',10)+F('M20 68Q30 50 58 54L76 62Q82 80 62 86L32 84Q18 82 20 68Z','#b8641e')+L('M28 80L18 106M64 80L66 106','#b8641e',11)+W('M12 108l8-4 8 6ZM60 108l8-4 9 6Z')
-+F('M60 50L50 34 66 34 62 14 78 24 86 6 92 24 108 18 104 36 116 46 102 52 110 70 92 68 88 84 76 70 62 76 66 60 52 56Z','#4a0c10')+C(84,46,20,20,'#d0903a')
-+F('M74 36L86 42Q80 47 75 43ZM98 36L90 42Q94 47 99 43Z','#ff2a1a')+F('M74 54Q88 48 102 54Q98 74 86 74Q76 70 74 54Z','#3a0008')+W('M77 55l3 11 4-11ZM93 55l4 11 4-11ZM81 70l3-7 3 8ZM90 70l3-7 3 6Z'),
+(()=>{const wing=F('M46 52Q30 0-12-6Q4 10-8 20Q8 18 2 36Q16 28 14 48Q28 38 30 60Q38 52 48 66Z','#8c1020')+l('M42 50Q22 14-4-2M38 54L4 32M40 58L18 46','#2b0006',3)+W('M-12-6l-3-9 11 7Z');
+return wing+`<g transform="translate(100 0) scale(-1 1)">${wing}</g>`
+// cola de escorpión sobre la cabeza
++[[50,30,10],[50,16,9],[50,3,8]].map(([x,y,r])=>C(x,y,r,r*.8,'#5a2408')).join('')+F('M40-4Q50-22 60-4L50 6Z','#14060a')+F('M50 8q-6 10 0 11t0-11Z','#9dff3a')
++L('M26 80L16 106M74 80L84 106','#8a4314',13)+F('M24 72Q50 56 76 72Q72 100 50 100Q28 100 24 72Z','#b85c1c')+L('M38 84L36 108M62 84L64 108','#c96a22',12)+W('M28 112l7-6 2 7 5-6 2 6ZM56 112l6-6 2 7 5-6 4 5Z')
+// melena de fuego
++F('M50 14L60 28 74 20 74 36 92 34 82 48 98 58 80 62 90 78 70 74 68 90 56 80 50 92 44 80 32 90 30 74 10 78 20 62 2 58 18 48 8 34 26 36 26 20 40 28Z','#5a0d10')+F('M50 24L62 34 74 32 72 46 82 56 70 62 72 74 60 72 50 82 40 72 28 74 30 62 18 56 28 46 26 32 38 34Z','#d2571b')
++C(50,52,21,20,'#e8a04a')+F('M32 42L47 49Q40 55 34 49ZM68 42L53 49Q60 55 66 49Z','#ffe600')+`<ellipse cx="41" cy="49" rx="1.4" ry="3.5" fill="${K}"/><ellipse cx="59" cy="49" rx="1.4" ry="3.5" fill="${K}"/>`+l('M30 38L48 47M70 38L52 47',K,4.5)
++F('M45 56h10l-5 7Z','#3a1408')+F('M36 64Q50 58 64 64Q62 82 50 82Q38 82 36 64Z','#2a0004')+W('M39 65l4 13 4-12ZM61 65l-4 13-4-12ZM45 80l3-6 2 6 2-6 3 6Z')})(),
 // grifo
-F('M50 58Q34 14-10 4L4 18-10 24 6 32-6 42 14 44 4 58 24 56 22 70 44 68Z','#8a5a24')+l('M44 52Q28 24 2 14M40 60Q24 44 8 40','#e8c47a',3)
-+L('M28 70Q4 72 2 50','#c98a2e',5)+F('M2 50l-9-10 14-3 4 10Z','#6e3a12')+L('M34 76L26 92 30 106','#c98a2e',9)+F('M20 66Q34 50 62 56L74 70Q62 86 34 82Q18 80 20 66Z','#d99a36')
-+L('M66 74L72 92 70 104M78 70L90 88 92 104','#e8b23a',6)+l('M70 104l-10 6M70 104l2 9M70 104l10 6M92 104l-9 6M92 104l3 9M92 104l11 5',K,3)
-+F('M58 62L62 30Q72 12 92 18L98 34 86 48 84 70 76 64 70 74Z','#fdfbf4')+F('M70 22L60 2 80 14ZM86 18L90-2 96 20Z','#fdfbf4')+F('M94 22Q118 20 116 42Q114 52 108 56Q110 44 102 42L90 40Z','#ffbe1a')+C(85,28,5,5,'#ffd23f')+`<circle cx="86" cy="28" r="2.4" fill="${K}"/>`+l('M78 22l15 3',K,2.5),
+(()=>{const wing=F('M44 58Q34 8-14-8L-2 8-16 12 0 24-14 32 4 40-8 52 14 52 6 66 26 60 26 76 46 68Z','#a86a1e')+F('M44 58Q34 24 4 8L12 22 2 26 16 34 6 42 22 44 18 54 34 52 34 62Z','#f2c25a')+l('M40 54Q24 26-4 2','#fff3c4',2.5);
+return `<circle cx="50" cy="44" r="56" fill="#ffd23f" opacity=".2"/>`+wing+`<g transform="translate(100 0) scale(-1 1)">${wing}</g>`
++L('M70 86Q100 92 96 66','#c98a2e',5)+F('M96 66l-9-12 14 1 3 14Z','#6e3a12')
++L('M30 78L20 102M70 78L80 102','#b87a22',12)+F('M28 66Q50 50 72 66Q70 98 50 100Q30 98 28 66Z','#d99a36')
+// patas de águila
++L('M40 76L36 102M60 76L64 102','#ffbe1a',8)+l('M36 102l-12 9M36 102v12M36 102l11 9M64 102l-11 9M64 102v12M64 102l12 9',K,4)
+// pecho de plumas y cabeza
++F('M30 40Q50 30 70 40L72 58 64 56 66 70 58 66 50 80 42 66 34 70 36 56 28 58Z','#fdfbf4')+l('M40 50l10 8 10-8M44 62l6 7 6-7','#d9ccaa',2.5)
++F('M32 22L14-4 40 8ZM68 22L86-4 60 8Z','#fdfbf4')+F('M28 26Q30 4 50 4Q70 4 72 26L62 40H38Z','#fdfbf4')
++F('M30 18L46 24Q40 32 33 27ZM70 18L54 24Q60 32 67 27Z','#ffd000')+`<circle cx="40" cy="24" r="2.4" fill="${K}"/><circle cx="60" cy="24" r="2.4" fill="${K}"/>`+l('M28 13L47 22M72 13L53 22',K,4.5)
++F('M40 28Q50 22 60 28Q62 42 50 56Q52 44 42 40Z','#ffbe1a')+l('M42 36q8 4 14 0',K,2)+F('M50 6l4 7-4 7-4-7Z','#38bdf8')})(),
 // avestruz
 L('M46 70L40 90 46 108M64 70L72 88 68 108','#e0908a',5)+l('M46 108h13M68 108h13',K,4)
 +F('M14 52L-6 40 8 58-8 62 12 68Z','#f4f2ee')+F('M10 58Q14 34 44 36Q72 36 76 56Q76 76 48 78Q16 80 10 58Z','#2a2630')+F('M30 50Q50 46 66 62Q48 72 28 64Z','#48424f')+F('M24 68l-4 10 10-7 2 10 7-9 5 9 4-10Z','#f4f2ee')
@@ -549,6 +563,148 @@ const body=C(30,100,13,9,skin)+C(70,100,13,9,skin)+C(50,72,36,30,skin)
 +N(35,29,6)+N(65,29,6)+R(24,40)+R(76,40)+l('M36 55q14 9 28 0',K,2.5)+W('M41 57h6v6h-6ZM53 57h6v6h-6Z');
 return big?`<circle cx="50" cy="54" r="60" fill="#ffd23f" opacity=".3"/>`+l('M-6 30l12 6M106 30l-12 6M-8 70h13M108 70h-13','#ffd23f',5)+`<g transform="translate(50 58) scale(1.18) translate(-50 -58)">${body}</g>`+F('M32 4L30-14 40-4 50-18 60-4 70-14 68 4Z','#ffd23f')+star(2,6,7)+star(100,4,7):`<g transform="translate(50 70) scale(.88) translate(-50 -70)">${body}</g>`};
 ART.push(hippo(0),hippo(1));
+// nivel 5 y nuevas combinaciones
+const E2=(x,y)=>N(x,y,4.5),
+cat=(fur,dark,extra='',ears=true)=>L('M22 64Q-6 60 0 32',fur,7)+L('M30 76L24 102M44 80L44 102M66 80L68 102M76 74L86 102',fur,8)+F('M18 62Q34 46 62 54L74 62Q76 84 52 84L30 82Q14 78 18 62Z',fur)+(ears?F('M64 34L62 10 78 28ZM86 28L102 10 100 36Z',fur):'')+C(82,46,21,19,fur)+F('M78 52Q94 46 104 56Q98 68 86 66Q76 62 78 52Z','#f4e6cc')+F('M92 52h9l-4 6Z','#4a2018')+l('M96 58v4q-5 4-10 0M100 60l14-2M100 63l13 4',K,1.5)+E2(76,42)+E2(93,42)+extra,
+spots=c=>[[30,62],[42,58],[55,62],[36,72],[50,74],[64,68],[72,32],[90,32]].map(([x,y])=>C(x,y,3.5,3,c)).join(''),
+stripes=c=>l('M30 54l4 14M44 52l2 16M58 54l-2 15M26 74l8-6M80 28l2 10M90 29l-2 9M64 46h8M4 40l8 4M2 52l9 2',c,4.5),
+ape=(fur,face,big)=>L('M28 70Q-8 74 4 42Q10 28 20 40',fur,6)+L('M30 74L14 100M70 74L86 100',fur,big?13:9)+C(50,70,26,23,fur)+L('M40 86L38 104M60 86L62 104',fur,9)+C(50,34,25,23,fur)+(big?C(22,42,11,14,face)+C(78,42,11,14,face):C(24,32,7,8,face)+C(76,32,7,8,face))+F('M32 30Q34 18 50 24Q66 18 68 30Q70 52 50 56Q30 52 32 30Z',face)+E2(42,32)+E2(58,32)+F('M41 44Q50 38 59 44Q58 54 50 54Q42 54 41 44Z','#3a0f0c')+W('M44 43l2 5 3-5ZM56 43l-2 5-3-5Z'),
+otter=(fur,belly,x='')=>F('M30 74Q4 80-10 58Q10 66 32 62Z',fur)+L('M36 78L32 98M62 80L66 98',fur,8)+F('M20 72Q30 52 60 58L68 40Q92 30 104 48Q108 62 90 66L74 74Q60 90 36 86Z',fur)+F('M36 82Q58 88 74 70L90 62Q86 76 70 80Q52 92 36 82Z',belly)+C(78,34,6,6,fur)+E2(88,46)+C(105,52,4.5,4,K)+l('M96 58l14 2M96 61l12 6',K,1.5)+x,
+bird=(a,b,x)=>{const w=F('M46 54Q30 4-12-4L2 12-14 18 4 28-10 40 14 42 8 58 28 52 30 70 46 66Z',a)+F('M46 56Q34 24 6 10L14 26 4 30 20 38 14 48 32 48 34 60Z',b);return w+`<g transform="translate(100 0) scale(-1 1)">${w}</g>`+F('M38 76L26 108 42 94 50 114 58 94 74 108 62 76Z',a)+F('M34 48Q50 34 66 48Q68 76 50 86Q32 76 34 48Z',b)+C(50,32,17,16,a)+F('M42 20L40 0 50 12 58-4 58 20Z',b)+E2(43,30)+E2(57,30)+F('M43 38H57Q56 48 50 54Q52 44 43 38Z','#ffbe1a')+L('M42 84v12M58 84v12','#e8a317',5)+x},
+pig=(skin,x)=>L('M14 64Q0 60 6 50Q14 46 12 58',skin,3)+L('M30 80v20M46 84v18M66 84v18M78 78v22',skin,10)+l('M25 102h11M41 104h11M61 104h11M73 102h11','#5a2c28',6)+C(46,66,34,24,skin)+C(80,50,22,21,skin)+F('M66 36L60 12 80 30ZM88 30L106 16 102 42Z',skin)+E2(78,44)+E2(93,44)+x;
+ART.push(
+cat('#c9a46a','#6e4a22',l('M62 10l-2-9M102 10l3-9','#1c1008',4)+l('M30 74h10M62 76h10M8 34l8 5','#8a6232',3)),
+ape('#3a2618','#8a6a55'),
+otter('#7a4e30','#e8cfa8'),
+F('M22 62L2 82 18 78Z','#5a4632')+L('M32 74L26 102M46 78v24M68 74L72 102M80 70L90 102','#a8895e',8)+F('M16 66Q30 56 50 46Q70 34 78 56Q74 82 52 82L30 80Z','#c2a274')+F('M30 54l6-10 5 6 7-12 6 7 9-11 3 13Z','#3a2a1a')+[[34,66],[46,60],[58,66],[40,74],[54,74]].map(([x,y])=>C(x,y,3.5,3,'#4a341e')).join('')+F('M66 30L62 6 82 26ZM88 26L104 8 102 34Z','#3a2a1a')+C(82,44,21,19,'#b89668')+F('M80 50Q98 44 108 56Q102 70 86 68Z','#2e2014')+C(105,54,4,3.5,K)+W('M88 62l3 8 4-7 3 7 4-9Z')+E2(78,40)+E2(94,40),
+cat('#e8b54a','#2a1a08',spots('#5a3410')),
+cat('#f28c1e','#111',stripes('#1a0e06')),
+ape('#c2541a','#d9a070',true),
+otter('#4a3426','#f4ead8',F('M40 62l8-14 8 12 8-12 4 14Z','#2a1c12')+W('M92 64l3 9 4-9 3 8 3-9Z')),
+cat('#d8951f','#111',[[30,62],[46,58],[62,64],[40,74],[56,76],[72,32],[92,32]].map(([x,y])=>C(x,y,6,5,'#2a1704')+C(x,y,2.2,2,'#d8951f')).join('')+W('M84 63l3 9 4-8ZM94 63l3 8 3-9Z')),
+`<circle cx="56" cy="56" r="58" fill="#bfe9ff" opacity=".28"/>`+cat('#e8eef6','#111',[[30,62],[46,58],[62,64],[42,74],[58,76],[72,32],[92,32]].map(([x,y])=>C(x,y,4.5,4,'#64748b')+C(x,y,2,1.8,'#e8eef6')).join('')+l('M10 6v16M2 14h16M36 20v12M30 26h12M108 84v14M101 91h14','#8fdcff',3)),
+pig('#f3a9a4',C(100,58,11,10,'#e88a88')+C(97,58,2,3,K)+C(104,58,2,3,K)+l('M86 68q7 4 12 0',K,2)),
+pig('#a9806c',F('M92 46Q112 48 116 66Q112 74 104 68Q100 58 90 62Z','#a9806c')+L('M108 74Q108 94 94 96','#ff6f91',3)+F('M64 36L54-2 80 28Z','#a9806c')),
+bird('#e8340c','#ffb01f',F('M50 116q-22-10-12-24q2 10 12 6q10 4 12-6q10 14-12 24Z','#ffd23f')),
+bird('#1d3f8a','#7dd3fc',l('M8 0l10 16-9 2 10 18M94 0L84 16l10 2-10 18','#ffe45c',4)),
+F('M20 76L-8 62-4 80-10 94 20 88Z','#e0355a')+L('M28 86l-8 18M42 90l-4 18M56 90l4 18M68 86l10 16','#ff8c1a',5)+[[24,80,13],[38,74,16],[54,66,18],[68,54,18]].map(([x,y,r],i)=>C(x,y,r,r*.9,i%2?'#1fae5b':'#17894a')+l(`M${x-r*.5} ${y-r*.6}q8 8 2 ${r*1.3}`,'#8ff0b0',2.5)).join('')+L('M76 62L92 72 104 56','#ff8c1a',7)+C(108,50,11,13,'#e0355a')+L('M76 36L74 18M90 36L98 18','#17894a',4)+C(73,14,9,9,'#8b5cf6')+C(100,14,9,9,'#8b5cf6')+l('M67 14h12M94 14h12',K,3)+L('M84 34Q70-4 40-6M92 34Q108 4 118 12','#e0355a',2.5));
+// rediseños
+(()=>{
+const eye=(x,y,c,r=5)=>F(`M${x-r} ${y}Q${x} ${y-r} ${x+r} ${y-1}Q${x} ${y+r*.8} ${x-r} ${y}Z`,c)+`<ellipse cx="${x+.5}" cy="${y}" rx="1.2" ry="${r*.55}" fill="${K}"/>`;
+const mirror=h=>h+`<g transform="translate(100 0) scale(-1 1)">${h}</g>`;
+const rosette=(pts,f,c='#2a1704')=>pts.map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.2" ry="3.4" fill="${f}" stroke="${c}" stroke-width="2.6" stroke-dasharray="5 2.5"/>`).join('');
+const snow=pts=>pts.map(([x,y])=>l(`M${x-5} ${y}h10M${x} ${y-5}v10M${x-3.5} ${y-3.5}l7 7M${x+3.5} ${y-3.5}l-7 7`,'#e6f8ff',1.6)).join('');
+// 56 gato de la selva: sentado, orejas con pincel
+ART[56]=L('M30 96Q-2 100 0 70','#b8925a',9)+l('M-3 78h9M-1 88l8-5','#3a2812',4)
++F('M26 102Q14 64 40 48L66 42Q82 60 74 102Z','#c9a46a')+F('M56 56Q76 68 70 100L58 100Q62 74 50 62Z','#ecdcbc')
++C(34,86,18,17,'#bd9558')+L('M58 70L60 104M74 66L76 104','#c9a46a',9)+l('M53 106h15M71 106h15',K,4)+l('M55 84h10M71 84h10M22 78l12 4M20 90l12 2','#7a5628',3)
++F('M46 26L40-6 62 16ZM78 16L100-6 94 28Z','#c9a46a')+F('M48 20L45 4 57 16ZM82 16L95 4 90 22Z','#5a3a1a')+l('M40-6l-3-9M100-6l3-9',K,3.5)
++F('M42 34Q44 14 70 14Q96 14 98 34L104 44 92 48Q84 62 70 62Q56 62 48 48L36 44Z','#cfab72')+F('M56 46Q62 38 70 46Q78 38 84 46Q82 58 70 58Q58 58 56 46Z','#f4ead4')
++eye(57,32,'#d8c328',6)+eye(83,32,'#d8c328',6)+F('M65 43h10l-5 6Z','#7a3a30')+l('M70 49v4q-4 3-8 0M70 53q4 3 8 0',K,1.6)+l('M56 48l-18-2M56 52l-17 4M84 48l18-2M84 52l17 4','#4a3418',1.2)+l('M62 16l2 9M70 15v10M78 16l-2 9M46 38l9 3M94 38l-9 3','#7a5628',2.5);
+// 60 leopardo: agazapado en una rama
+ART[60]=L('M-12 88Q40 76 112 90','#5a3a1c',11)+l('M10 88l16-3M54 85l20 1','#3a2410',2)+F('M96 84q12-12 16-2q-6 10-16 2Z','#2f7d32')
++L('M14 54Q-12 62-6 88T4 108','#d9a23a',7)+l('M-9 70l8 2M-9 84l8-1M-4 98l8-3','#2a1704',4)
++F('M8 62Q16 34 42 46Q58 36 72 46L80 70Q56 82 30 76Q10 78 8 62Z','#e2ad45')+F('M26 72Q50 82 76 68Q62 84 30 76Z','#f6e3b8')
++C(24,66,16,15,'#d9a23a')+L('M26 76L38 82H52M66 66L84 82H100','#e2ad45',9)+l('M52 79v7M100 79v7M46 80v6M94 80v6','#8a5a18',1.6)
++rosette([[22,54],[36,52],[50,50],[64,54],[18,68],[32,66],[46,64],[60,66]],'#b8761c')
++C(72,28,7,8,'#e2ad45')+C(100,28,7,8,'#e2ad45')+C(72,29,3,4,'#3a2008')+C(100,29,3,4,'#3a2008')
++F('M66 44Q64 26 86 26Q108 26 108 46Q112 58 98 64Q86 72 74 64Q62 58 66 44Z','#e8b64c')+F('M76 52Q86 44 96 52Q98 64 86 66Q74 64 76 52Z','#f6ead0')
++rosette([[80,33],[92,33]],'#b8761c')+eye(77,44,'#b6d94c')+eye(96,44,'#b6d94c')+F('M82 52h9l-4.5 5Z','#4a1c14')+F('M79 60Q86 56 94 60Q86 67 79 60Z','#3a0008')+W('M80 60l2 6 3-6ZM89 60l2 6 2-6Z')+l('M76 56l-12 2M96 56l14 2','#fff3d0',1);
+// 61 tigre: saltando con las zarpas fuera
+ART[61]=L('M16 66Q-14 56-4 24','#ee8a1c',8)+l('M-10 48l9-2M-9 36l9 2M-5 27l8 5','#140a04',4)
++L('M24 72L4 88 0 104M36 74L30 92 38 106','#d97612',10)
++F('M12 62Q26 34 54 40L76 30Q88 46 78 60Q58 70 40 76Q14 84 12 62Z','#f2931f')+F('M24 76Q50 68 76 52Q70 66 44 76Z','#fff0d8')
++l('M22 50l9 15M34 42l6 19M47 41l3 18M60 39l1 15M16 62l12 5','#140a04',4.5)
++L('M62 56L86 74 106 70M70 46L94 52 112 40','#f2931f',10)+l('M82 68l4 9M88 46l2 10','#140a04',3.5)+W('M106 66l10-2-8 6ZM106 71l10 3-10 3ZM111 36l8-6-4 10ZM113 42l10-2-9 7Z')
++C(58,14,8,8,'#f2931f')+C(94,10,8,8,'#f2931f')+C(58,14,3.5,3.5,'#140a04')+C(94,10,3.5,3.5,'#140a04')
++F('M54 30Q52 8 76 8Q98 6 102 26L112 36 100 40 108 48 92 46Q82 56 68 48L54 52 58 42 48 38Z','#f59c28')+F('M66 34Q78 26 92 32Q94 48 80 50Q66 48 66 34Z','#fff4e0')
++l('M76 9v12M68 11l3 9M84 10l-3 9M55 24l10 4M56 34l9 1M101 20l-10 6','#140a04',3.5)
++F('M62 22L74 26Q68 31 64 27ZM94 20L83 26Q89 30 93 26Z','#ffe23a')+`<circle cx="69" cy="26" r="1.5" fill="${K}"/><circle cx="88" cy="25" r="1.5" fill="${K}"/>`+l('M59 18L76 25M96 16L81 24',K,3.5)
++F('M74 33h10l-5 5Z','#5a1a10')+F('M70 40Q79 36 89 40Q86 52 79 52Q72 52 70 40Z','#3a0008')+W('M72 40l3 8 2-8ZM87 40l-3 8-2-8ZM75 50l2-4 2 4 2-4 2 4Z');
+// 62 orangután: de frente, mejillas anchas y brazos largos
+ART[62]=mirror(L('M32 58Q-2 56-4 84L2 102','#b84a14',15)+C(3,103,9,7,'#6e3a22')+l('M-10 66l-4 12M0 62l-3 14M10 62l-2 13','#e0722a',3)+L('M38 88L24 104H36','#a84010',12))
++F('M26 54Q50 38 74 54Q86 82 68 98Q50 108 32 98Q14 82 26 54Z','#c4561a')+l('M32 66l-4 18M40 72l-2 20M68 66l4 18M60 72l2 20','#e8802e',3)+F('M38 62Q50 70 62 62Q68 82 50 90Q32 82 38 62Z','#8a5236')
++F('M30 24Q30-4 50-4Q70-4 70 24Z','#c4561a')+l('M42-2l-5-9M50-4v-10M58-2l5-9','#e8802e',3)
++F('M32 12Q2 14 8 38Q14 56 34 52ZM68 12Q98 14 92 38Q86 56 66 52Z','#6e3f30')
++F('M32 18Q34 6 50 12Q66 6 68 18L70 40Q72 62 50 64Q28 62 30 40Z','#a86c4c')+l('M32 18Q40 14 47 20M68 18Q60 14 53 20','#4a2416',4.5)
++N(42,25,4)+N(58,25,4)+F('M36 40Q50 30 64 40Q68 58 50 60Q32 58 36 40Z','#d0a184')+C(46,39,1.8,2.5,K)+C(54,39,1.8,2.5,K)+l('M39 49q11 7 22 0',K,2.5)+l('M42 60q8 9 16 0','#e8802e',4);
+// 63 lobo de río: nutria gigante saliendo del agua
+ART[63]=F('M18 92Q-10 84-6 56Q4 44 12 52Q4 66 16 74Q24 80 34 76Z','#4a3020')
++F('M20 92Q30 60 50 50Q52 30 62 18Q76 4 98 14L112 28Q112 40 98 42L86 46Q88 70 72 92Z','#5c3a26')
++F('M64 44Q76 48 86 44Q86 68 70 90L52 90Q70 70 64 44Z','#f1dfc0')+[[70,56],[74,66],[66,74]].map(([x,y])=>C(x,y,3.5,3,'#5c3a26')).join('')
++L('M54 62Q70 74 92 66M36 74L40 92','#4a2e1c',10)+l('M92 61l9-2M93 66l10 1M91 71l9 4','#f1dfc0',2.5)
++C(64,13,6,6,'#5c3a26')+C(64,13,2.5,2.5,'#2a1a10')+F('M84 26Q100 18 112 28Q112 40 98 42Q86 42 84 26Z','#c9a885')+C(110,27,5,4,K)+eye(83,20,'#e8b023')
++F('M90 36L108 34Q104 47 94 46Z','#3a0008')+W('M93 36l2 8 4-8ZM103 35l1 6 3-7Z')+l('M92 32l-14 2M93 36l-12 8M104 31l12 3','#fff',1)
+// pez atrapado y agua
++F('M88 70Q102 58 114 70L122 62V80L114 72Q102 82 88 70Z','#8fd0e8')+N(96,69,2)
++F('M-12 90Q2 80 16 90T44 90T72 90T100 90T124 88V108H-12Z','#2596be')+l('M-6 98q10-6 20 0t20 0M50 100q10-6 20 0t20 0','#bfeaff',2.5)+[[12,78],[82,86],[22,68]].map(([x,y])=>C(x,y,2.5,3,'#bfeaff')).join('');
+// 64 jaguar: cabeza enorme de frente, rugiendo
+ART[64]=mirror(C(18,14,13,13,'#d99a24')+C(18,15,6,7,'#2a1704')+L('M24 92L14 104','#c4861a',17)+l('M6 108l5-6M13 110l3-7M21 110l1-7',K,3))
++F('M14 36Q14 6 50 6Q86 6 86 36L98 54 88 56 96 70 82 70Q76 102 50 104Q24 102 18 70L4 70 12 56 2 54Z','#e5a52c')
++rosette([[34,16],[50,13],[66,16],[20,34],[80,34],[14,52],[86,52],[18,66],[82,66],[42,26],[58,26]],'#b8761c')
++F('M22 34L45 43Q38 51 28 46ZM78 34L55 43Q62 51 72 46Z','#d8f03a')+`<ellipse cx="34" cy="43" rx="1.6" ry="4" fill="${K}"/><ellipse cx="66" cy="43" rx="1.6" ry="4" fill="${K}"/>`+l('M18 29L47 42M82 29L53 42',K,5)
++F('M36 52Q50 46 64 52L58 64H42Z','#f6e3b8')+F('M42 51h16l-8 9Z','#4a1810')+F('M28 68Q50 58 72 68Q74 98 50 99Q26 98 28 68Z','#3a0008')+F('M36 90Q50 80 64 90Q58 98 50 98Q42 98 36 90Z','#e0566a')
++W('M32 68l5 18 7-15ZM68 68l-5 18-7-15ZM45 65l3 6 2-6 2 6 3-6ZM36 93l5-12 5 14ZM64 93l-5-12-5 14Z')+l('M36 62l-24-4M36 66l-24 4M64 62l24-4M64 66l24 4','#fff3d0',1.3);
+// 65 leopardo de la ventisca: sobre roca nevada con cola enorme
+ART[65]=`<circle cx="52" cy="50" r="60" fill="#8fd8ff" opacity=".22"/>`+F('M-12 108L6 84 34 92 58 80 88 92 100 84 114 108Z','#64788c')+F('M6 84L34 92 58 80 88 92 100 84 92 82 74 84 58 74 40 86 18 80Z','#fff')
++L('M22 68Q-14 74-8 40Q-2 12 24 14Q40 18 34 32','#dfe6ee',15)+rosette([[-8,58],[-7,36],[6,19],[24,16]],'#aab6c4','#334155')
++F('M14 66Q20 38 50 46L68 34Q88 48 80 74Q60 86 38 80Q14 86 14 66Z','#e9eef4')+F('M36 78Q60 84 80 66Q76 82 50 84Z','#fff')
++L('M28 74L20 84 30 90M68 68L74 86H88','#e9eef4',11)+l('M28 92h10M82 90h10','#334155',3)
++rosette([[28,58],[42,54],[56,52],[34,68],[50,66],[66,64]],'#b9c5d3','#334155')
++F('M62 22L60 6 76 16ZM96 14L112 4 108 24Z','#e9eef4')+F('M60 30Q62 12 86 12Q110 12 110 34L118 44 106 46Q100 62 86 62Q72 62 66 46L54 44Z','#f4f7fb')
++rosette([[76,20],[94,20]],'#b9c5d3','#334155')+eye(74,32,'#38d6ff',6.5)+eye(97,32,'#38d6ff',6.5)+l('M65 23l15 6M106 23l-15 6','#1e293b',3)
++F('M80 41h11l-5.500 6Z','#475569')+F('M76 50Q86 46 96 50Q92 59 86 59Q80 59 76 50Z','#3a0a20')+W('M78 50l2 7 3-7ZM94 50l-2 7-3-7Z')+l('M76 46l-16 2M96 46l18 2','#fff',1.2)+snow([[4,4],[104,66],[44,8],[112,84],[46,30]]);
+// 66 cerdo de granja: de perfil en el barro
+ART[66]=C(50,100,60,9,'#6e4a2a')+L('M12 58Q-6 56 0 44Q10 38 8 52Q2 58-6 52','#e58f8c',3)
++L('M28 78L26 98M46 84L46 100M66 84L68 100M80 76L84 98','#e79c97',12)+l('M20 100h13M40 102h13M62 102h13M78 100h13','#5a2c28',6)
++F('M8 62Q10 32 48 34Q78 30 86 48L84 74Q68 92 40 88Q8 90 8 62Z','#f2aaa4')+F('M20 80Q46 90 74 80Q62 92 40 88Z','#f8c9c3')+l('M20 46q14-8 30-8','#fbd0cb',4)
++F('M66 38Q70 22 92 28Q108 36 108 54L106 70Q90 82 74 72Q62 58 66 38Z','#f2aaa4')+F('M70 32L58 8Q76 6 86 28ZM92 28L102 6Q114 18 106 38Z','#e8928e')+F('M70 27L65 14 79 24ZM96 28L102 15 104 31Z','#d97070')
++C(104,60,11,13,'#ec918c')+C(101,59,2.2,3.5,'#6a2424')+C(108,59,2.2,3.5,'#6a2424')+N(83,44,4)+N(97,43,3.5)+l('M84 72q8 5 16 0',K,2)+[[24,70,7],[58,80,6],[34,84,4],[74,64,4]].map(([x,y,r])=>C(x,y,r,r*.7,'#8a5a34')).join('');
+// 67 cerdo hormiguero: hocico largo, orejas largas y lengua
+ART[67]=F('M24 62Q0 60-10 92Q6 80 26 80Z','#9c7560')
++L('M28 74L20 100M42 78L44 100M58 78L60 100M68 70L76 100','#8a6450',10)+W('M12 101l6-4 2 8 4-8 3 7ZM38 102l5-4 2 8 3-8 3 7ZM56 102l5-4 2 8 3-8 3 7ZM74 101l5-4 2 8 3-8 3 7Z')
++F('M14 66Q20 28 52 34Q76 38 76 62Q70 84 44 84Q16 86 14 66Z','#a98270')+l('M26 48l3-7M36 42l1-8M48 41v-8M60 45l3-7M24 62l-5-3M34 74l-4 5','#6e4c3c',2)
++F('M58 34Q46 2 58-10Q70 2 70 30ZM74 30Q78-2 92-8Q96 8 84 34Z','#a98270')+F('M60 28Q54 6 59-2Q66 8 66 28ZM78 28Q82 6 90-1Q90 14 82 30Z','#e0a8a0')
++F('M58 46Q60 24 80 28Q94 34 98 46L116 66Q118 78 106 78L86 66Q64 68 58 46Z','#b58d7a')+C(112,72,6.5,8,'#d89a90')+C(110,71,1.5,2.5,K)+C(114,71,1.5,2.5,K)+N(79,43,4)
++L('M104 77Q102 96 86 92T68 100','#ff5c8a',3.5)+[[96,102],[104,100],[112,104],[60,106]].map(([x,y])=>C(x,y,2.4,2,'#2a140c')+C(x+4,y,1.8,1.6,'#2a140c')+l(`M${x-3} ${y+3}l3-2 3 2 3-2 3 2`,'#2a140c',1)).join('');
+// 68 fénix: alas en llamas hacia arriba y cola de fuego
+ART[68]=`<circle cx="50" cy="46" r="60" fill="#ff8a00" opacity=".25"/>`
++mirror(F('M44 52Q14 46 4 24Q-4 8-10-8Q4 6 12 8Q6-4 8-14Q18 6 24 10Q22 0 28-6Q30 16 38 24Q46 34 46 52Z','#d92b0c')+F('M44 50Q20 42 10 22L18 26 14 10 26 24 26 12 36 30Q44 38 44 50Z','#ff7a12')+F('M43 48Q30 40 24 28L32 32 30 22 40 34Z','#ffd21f'))
++F('M42 72Q20 92 0 90Q14 98 24 96Q14 108 4 112Q30 112 40 98Q36 112 40 120Q50 110 50 96Q50 110 60 120Q64 112 60 98Q70 112 96 112Q86 108 76 96Q86 98 100 90Q80 92 58 72Z','#ff5a0a')+F('M44 74Q36 92 24 96Q40 96 46 88Q42 102 50 108Q58 102 54 88Q60 96 76 96Q64 92 56 74Z','#ffc21f')
++F('M36 46Q50 34 64 46Q68 70 50 80Q32 70 36 46Z','#ff6a0a')+l('M42 56q8 8 16 0M44 66q6 7 12 0','#ffd21f',3)
++F('M42 24Q30 2 44-12Q42 2 50 8Q52-6 62-12Q56 2 62 10Q70 4 74 8Q64 12 60 24Z','#ffd21f')+C(50,30,13,14,'#ff7a12')+F('M38 25L47 30Q43 34 39 31ZM62 25L53 30Q57 34 61 31Z','#fff')+`<circle cx="43" cy="30" r="1.6" fill="${K}"/><circle cx="57" cy="30" r="1.6" fill="${K}"/>`+F('M44 34H56Q55 44 49 50Q50 42 44 34Z','#ffd21f');
+// 69 halcón del trueno: en picado entre rayos
+ART[69]=`<circle cx="54" cy="50" r="60" fill="#3b5bff" opacity=".22"/>`+l('M-6-6L14 18 4 22 24 50M112 4L96 22 108 26 92 46M8 112L22 92 12 90 28 74','#ffe83a',5)
++F('M52 48Q30 20-12 8Q2 18-2 24L-14 26Q0 34 6 38L-8 44Q10 48 18 50L8 60Q28 58 48 66Z','#1b2f78')+F('M60 44Q62 14 90-12Q86 2 94 2L102-10Q100 8 108 6L114 0Q110 18 100 26L110 28Q96 40 90 40L96 48Q80 50 72 62Z','#24408f')
++l('M42 50Q24 30-4 18M68 42Q76 20 98 2','#6fd6ff',3)
++F('M36 64L4 92 18 90 10 104 28 96 26 110 52 80Z','#1b2f78')+l('M40 74L18 92','#6fd6ff',2.5)
++F('M36 62Q50 40 72 46L84 62Q76 84 52 82Q36 80 36 62Z','#2c4fb0')+F('M52 70Q68 74 80 60Q82 78 62 84Q52 82 52 70Z','#e8f4ff')+l('M58 74l5 4M68 71l5 4M64 80l5 2','#1b2f78',2)
++F('M66 50Q68 30 88 32Q104 36 104 52Q96 66 80 66Z','#1e3a8a')+F('M82 52Q96 48 102 56Q94 68 82 66Z','#f4faff')+F('M100 46Q118 50 110 70Q108 60 100 58Z','#ffbe1a')+l('M101 53h9',K,1.5)
++F('M84 41L99 46Q94 53 86 49Z','#ffe83a')+`<circle cx="93" cy="47" r="2" fill="${K}"/>`+l('M81 37l20 8',K,4)+F('M80 34L68 18 82 24 80 10 92 28Z','#6fd6ff')
++L('M56 80L60 98M70 78L80 94','#ffbe1a',5)+l('M60 98l-8 7M60 98l2 10M60 98l9 5M80 94l-1 11M80 94l9 7M80 94l11 0',K,3);
+// 70 camarón mantis: segmentos de colores y mazas
+ART[70]=F('M16 84Q-2 70-12 76Q-6 84-10 90Q-2 90-6 100Q8 100 22 92Z','#d8264a')+F('M14 88Q4 92 0 108Q14 108 24 94Z','#ff8c1a')+l('M-6 80l18 8M-4 95l18-5M4 104l14-10','#ffd21f',2)
++L('M30 88l-6 18M42 88l-2 20M54 86l4 20M64 80l12 18','#ff6a2a',4.5)
++[[22,86,14],[34,78,16],[46,68,17],[56,56,17],[64,44,16]].map(([x,y,r],i)=>C(x,y,r,r*.9,['#0f8a5f','#17a673','#1fbf8a','#17a6a0','#1c86c4'][i])+l(`M${x-r*.7} ${y-r*.3}Q${x} ${y-r} ${x+r*.6} ${y-r*.2}`,'#b8ffd8',2.5)+l(`M${x-r*.4} ${y+r*.5}q${r*.5} ${r*.4} ${r} 0`,'#ff4d6d',3)).join('')
++F('M56 30Q68 14 86 26Q92 40 80 50L62 48Z','#2bb673')+F('M60 46Q76 52 90 44L96 58Q80 68 64 58Z','#d8264a')+l('M68 52l2 9M78 53l3 8','#ffd21f',2)
++L('M70 24L66 6M84 26L94 8','#2bb673',4)+[[64,0],[97,2]].map(([x,y])=>C(x,y,9,10,'#8b3cf0')+l(`M${x-9} ${y}h18`,'#ffd21f',3)+C(x+2,y-3,2.2,2.2,K)+C(x+2,y+5,1.8,1.8,K)).join('')
++L('M78 30Q96-2 118 0M76 34Q106 16 118 22','#ff4d6d',2)+F('M82 34Q104 30 110 44Q100 46 86 44Z','#ffd21f')
++L('M76 60L96 74 100 60','#ff8c1a',8)+L('M66 66L84 86 98 82','#ff6a2a',8)+C(103,54,11,10,'#e0264f')+C(106,81,12,11,'#e0264f')+l('M98 50q5-4 10 0M101 77q5-4 10 0','#ffb3c1',2.5)+l('M116 46l7-5M118 55h8M120 78l7-3M118 88l8 5','#fff6a0',3);
+})();
+ART[51]=(()=>{const wing=(c,m)=>F('M48 50Q34 6-6-8Q4 6-4 16Q8 14 4 34Q16 26 18 46Q28 36 34 54Q42 46 56 58Z',c)+l('M46 48Q28 16-2-4M40 46L6 30M44 50L20 42',m,3)+W('M-6-8l-4-9 12 6Z');
+return `<g transform="translate(26 -4)">${wing('#5a0a14','#2b0006')}</g>`
+// cola segmentada con aguijón
++[[14,66,10],[1,56,9.5],[-5,42,9],[-3,28,8.5],[6,17,8],[18,12,7.5]].map(([x,y,r])=>C(x,y,r,r*.92,'#7a3410')+l(`M${x-r*.6} ${y-r*.3}q${r*.6}-${r*.5} ${r*1.2} 0`,'#ffb057',2)).join('')+C(31,13,9,8,'#4a1c08')+F('M36 7Q56 12 46 38Q46 20 32 20Z','#14060a')+F('M45 42q-6 10 0 11t0-11Z','#9dff3a')
++L('M32 80L22 92 28 106M68 80L62 94 68 106','#7a3410',10)
++F('M12 72Q18 50 46 56L66 48Q86 60 78 80Q60 94 40 86Q14 92 12 72Z','#c0661c')+F('M28 84Q50 90 74 76Q64 90 40 88Z','#f0b070')+l('M24 68q8-8 18-6','#e8923a',3)
++L('M24 78L12 94 18 108M70 76L86 90 96 106','#c0661c',11)+W('M13 111l7-5 2 7 5-6 2 6ZM92 110l6-6 3 7 4-6 4 5Z')
++`<g transform="translate(-6 2)">${wing('#a3121f','#4a0008')}</g>`
+// melena
++F('M62 56L48 46 60 40 50 24 68 26 70 8 80 20 92 6 94 22 112 18 104 34 118 40 106 48 118 62 102 64 106 80 90 74 82 88 76 72 60 74 68 62Z','#4a0c10')+F('M66 52L60 42 70 40 66 30 78 32 82 20 88 30 100 26 98 38 108 44 100 52 104 66 90 66 82 76 78 64 68 64Z','#a82c14')
+// cabeza rugiendo
++F('M72 38Q76 28 92 30Q104 34 108 44L120 48Q120 55 112 55L96 56 92 66 114 72Q108 82 94 80Q76 76 72 60Z','#e8a04a')+F('M96 56L112 55 114 72 92 66Z','#2a0004')+W('M99 56l3 10 4-10ZM108 55l2 8 3-8ZM96 67l4-7 3 9ZM106 70l3-8 3 10Z')+F('M100 68q8-5 12 2q-6 2-12-2Z','#e0566a')+C(117,49,3.5,3,'#3a1408')
++F('M86 40L101 45Q96 51 89 47Z','#ffe600')+`<ellipse cx="95" cy="45.500" rx="1.2" ry="3" fill="${K}"/>`+l('M83 35l21 9',K,4.5)+F('M76 32L70 14 86 28Z','#e8a04a')+l('M110 54l10-1M108 58l11 4',K,1.2)})();
+// salvaje
 const svg=s=>`<svg viewBox="0 0 100 100">${s}</svg>`;
 // diseños anteriores recuperados: escarabajo, mantis, saltamontes y abeja
 {const eye=(x,y,c='#111')=>o(x,y,4,4,'#fff')+o(x+1,y,2.5,2.5,c),po=(d,c)=>`<path d="${d}" fill="${c}"/>`;
@@ -576,10 +732,13 @@ const T=[
 const evolved=(b,n,x)=>[n,Math.round(T[b][1]*1.9),Math.round(T[b][2]*1.9),x[3],x[4],x[5]];
 [[27,'Tarántula Letal','Venganza','Solo con un aliado caído: golpe x3,5','revenge'],[28,'Murciélago Vampiro gigante','Festín','Golpea y recupera toda su vida','feast'],[29,'Lobo Líder de la manada','Mando alfa','Equipo: más ataque y cura','alpha'],[30,'Oso Alfa','Furia alfa','Gana 40% de ataque a cambio de vida','fury'],[31,'Arthropleura','Terremoto','Golpea, aturde y debilita','quake'],[32,'Ciervo','Corona del bosque','Revive a todos los caídos','crown'],[33,'Escorpio Coloso','Pinzas colosales','Dos golpes que ignoran defensas','pincer'],[34,'Cabra Markhor','Espiral','Dos golpes y el rival queda muy expuesto','spiral'],[35,'Quebrantahuesos','Rompehuesos','Arranca 12% de la vida actual','drop'],[36,'Jabalí bestial','Estampida','Golpe brutal, recarga más lenta','stampede']].forEach(([b,n,a,d,f])=>T.push(evolved(b,n,{3:a,4:d,5:f})));
 T.push(['Tritón',260,42,'Regeneración tóxica','Se cura 25% y envenena','newt'],['Ajolote',880,118,'Renacer','Golpea y cura 30% al equipo','axo'],['Mantis celestial',900,120,'Corte divino','Un tajo sagrado que pega x3','holy'],['León',1800,235,'Rugido real','Pega doble y sube 25% el ataque del equipo','roar'],['Mantícora',4000,520,'Cola venenosa','Golpe x3, veneno máximo y se cura','manti'],['Grifo',4200,540,'Garra celeste','Golpe x4 que ignora defensas','griffin'],['Avestruz',600,80,'Patadón','Cinco patadas veloces','ostrich'],['Henry',900,120,'Chapuzón','Golpe doble y cura 10% al equipo','splash'],['Henry Supreme',3200,420,'Panzazo supremo','Golpe x5 y el rival no ataca este turno','supreme']);
+T.push(['Gato de la selva',2000,270,'Siete vidas','Si cae, revive una vez con toda la vida','lives'],['Mono aullador',2300,310,'Alboroto','Golpe al azar: desde x0,5 hasta x5,5','chaos'],['Nutria',2600,350,'Balsa','Reparte la vida del equipo y suma un 15%','raft'],['Hiena',3200,430,'Sobras','Cuanto más herido el rival, más muerde','scraps'],['Leopardo',4200,560,'Cuenta atrás','Deja una marca que explota a los 3 turnos (x10)','bomb'],
+['Tigre',3800,510,'Relevo','El siguiente aliado pega el doble','relay'],['Orangután',4400,590,'Trueque','Iguala la vida del rival a la suya en porcentaje (máx. 15%)','trade'],['Lobo de río',4900,660,'Pesca milagrosa','Golpe doble y pesca 500 monedas','fish'],['Jaguar',6100,820,'Caza nocturna','Un zarpazo más por cada turno (máx. 8)','night'],['Leopardo de la Ventisca',8000,1060,'Cero absoluto','El rival recibe el doble de daño 3 turnos','zero'],
+['Cerdo de granja',3600,460,'Revolcón','Cura 25% al equipo','mud'],['Cerdo hormiguero',3800,500,'Lengua larga','Golpe doble y absorbe el daño','tongue'],['Fénix',4500,560,'Renacimiento','Revive a los caídos y golpea x3','phoenix'],['Halcón del trueno',4300,620,'Tormenta','Cinco rayos que paralizan','storm'],['Camarón Mantis',1500,220,'Puñetazo sónico','Golpe x6, recarga lenta','punch']);
 const EVOS={27:[37],28:[38],29:[39],30:[40],31:[41],32:[42],33:[43],34:[44],35:[45],36:[46],0:[8],1:[9],2:[10],3:[11],4:[12],5:[13],6:[14],7:[15],16:[21,22],17:[23],18:[24],19:[25],20:[26]};
 const RAR=['Común','Raro','Épico','Legendario','Mítico','Galáctico'];
-const zone=id=>id<16?1:id<27?2:id<32||id>36&&id<42?3:4;
-const TR={54:4,55:4,50:4,51:5,52:5,53:3,47:2,48:4,49:4,26:4,31:3,37:3,38:3,39:4,40:4,41:5,42:2,43:4,44:4,45:4,46:5};
+const zone=id=>id>=56&&id<=65?5:id<16?1:id<27?2:id<32||id>36&&id<42?3:4;
+const TR={56:2,57:2,58:2,59:3,60:3,61:4,62:4,63:4,64:5,65:5,66:4,67:4,68:5,69:5,70:3,54:4,55:4,50:4,51:5,52:5,53:3,47:2,48:4,49:4,26:4,31:3,37:3,38:3,39:4,40:4,41:5,42:2,43:4,44:4,45:4,46:5};
 const tier=id=>TR[id]??(id>36?3:[30,31,35,36].includes(id)?2:id>26?1:[15,20,24,25,26].includes(id)?3:[7,14,19,21,22,23].includes(id)?2:id<5?0:1);
 const spark=(x,y,d)=>`<path class="sp" style="animation-delay:${d}s" d="M${x} ${y-7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff3a0"/>`;
 const pic=id=>`<svg class="pet t${tier(id)}" viewBox="-10 -10 120 120" aria-hidden="true"><g class="bob">${ART[id]}</g></svg>`;
@@ -587,22 +746,24 @@ const pic=id=>`<svg class="pet t${tier(id)}" viewBox="-10 -10 120 120" aria-hidd
 const E=[[3,70,10,15,'dbl','Refuerzos','cada 3 turnos pega doble','35%: 1 verde'],[4,130,16,22,'weak','Chirrido','cada 3 turnos debilita tu golpe','50%: 1 verde'],[5,210,23,30,'cd','Chicharra','cada 3 turnos retrasa tu habilidad','1 verde y 50%: otra'],[6,320,31,40,'shell','Caparazón','recibe 25% menos daño','2 verdes'],[7,580,42,100,'rage','Rabia','a media vida pega más y se cura','3 verdes'],
 [16,520,38,60,'grow','Metamorfosis','cada 3 turnos sube su ataque','2 verdes y 25%: 1 de pantano'],[17,750,46,80,'regen','Muda','cada 3 turnos recupera vida','3 verdes y 50%: 1 de pantano'],[18,1000,55,110,'all','Constricción','cada 3 turnos golpea a todo tu equipo','4 verdes y 75%: 1 de pantano'],[19,1400,68,150,'ambush','Emboscada','su primer ataque es doble','5 verdes, 1 de pantano y 25%: otra'],[20,2300,85,300,'abyss','Abismo','cada 3 turnos arranca 40% de tu vida máxima','3 de pantano'],
 [27,4500,160,400,'web','Seda pegajosa','cada 3 turnos baja tu ataque','2 de pantano y 50%: 1 rúnica'],[28,6000,210,500,'leech','Sangría','se cura con el daño que hace','3 de pantano y 1 rúnica'],[29,11000,300,650,'howl','Aullido','calla a uno de tus animales y cambia cada 4 o 5 ataques','4 de pantano y 1 rúnica y 25%: otra'],[30,15000,380,800,'thick','Piel gruesa','cada golpe le quita como mucho 8%','5 de pantano y 1 rúnica y 55%: otra'],[31,24000,480,1500,'thorns','Coraza de púas','devuelve parte de tu daño','2 rúnicas'],
-[32,20000,500,1000,'evade','Brincos','esquiva 40% de tus golpes','2 rúnicas y 50%: 1 rocosa'],[33,27000,620,1300,'venom','Ponzoña','envenena a quien pica','3 rúnicas y 1 rocosa'],[34,34000,700,1700,'charge','Topetazo','cada 3 turnos pega triple','4 rúnicas y 1 rocosa y 25%: otra'],[35,42000,850,2200,'snipe','Vista de águila','ataca al más débil','5 rúnicas y 1 rocosa y 55%: otra'],[36,70000,1100,4000,'berserk','Instinto salvaje','pega más cuanto más herido','2 rocosas y 7 rúnicas']];
+[32,20000,500,1000,'evade','Brincos','esquiva 40% de tus golpes','2 rúnicas y 50%: 1 rocosa'],[33,27000,620,1300,'venom','Ponzoña','envenena a quien pica','3 rúnicas y 1 rocosa'],[34,34000,700,1700,'charge','Topetazo','cada 3 turnos pega triple','4 rúnicas y 1 rocosa y 25%: otra'],[35,42000,850,2200,'snipe','Vista de águila','ataca al más débil','5 rúnicas y 1 rocosa y 55%: otra'],[36,70000,1100,4000,'berserk','Instinto salvaje','pega más cuanto más herido','2 rocosas y 7 rúnicas'],
+[56,40000,850,3000,'maim','Zarpazo profundo','cada 3 turnos recorta tu vida máxima 10%','50%: 1 salvaje y 2 rocosas'],[57,55000,1000,4000,'deaf','Aullido ensordecedor','cada 3 turnos retrasa las habilidades de todos','1 salvaje y 3 rocosas'],[58,70000,1150,5000,'slip','Buceo','cada 3 turnos no le puedes dañar','1 salvaje y 25%: otra, y 4 rocosas'],[59,90000,1350,6500,'scav','Carroñera','pega 60% más si ha caído alguno tuyo','1 salvaje y 55%: otra, y 5 rocosas'],[60,140000,1700,12000,'claws','Doble zarpa','golpea a dos de tus animales','2 salvajes']];
 const keyDrop=i=>{const r=Math.random();return i<10?[+(r<.35),+(r<.5),1+(r<.5),2,3,+(r<.25),+(r<.5),+(r<.75),1+(r<.25),3][i]:[+(r<.5),1,1+(r<.25),1+(r<.55),2][i%5]};
-const KT=['keys','swamp','rune','rock'],KN=['verde(s)','de pantano','rúnica(s)','rocosa(s)'],KC=['#3ddc66','#a7a52c','#a855f7','#b08968'],ZN=['Pradera','Pantano','Cueva rúnica','Montaña rocosa'];
-const M=[{n:'Gacha roja',c:'#d8344c',cost:25,q:1,pool:{0:40,1:35,2:25}},{n:'Gacha verde',c:'#2fae5b',key:'keys',q:1,pool:{3:34,4:28,5:18,6:10,7:10}},{n:'Gacha del pantano',c:'#6b7a2a',key:'swamp',q:1,pool:{16:40,17:28,18:18,19:10,20:4}},{n:'Gacha rúnica',c:'#7c3aed',key:'rune',q:1,pool:{27:46,28:32,29:16,30:4,31:2}},{n:'Gacha rocosa',c:'#8d6e54',key:'rock',q:1,pool:{32:46,33:32,34:16,35:4,36:2}},{n:'Gacha dorada (x2)',c:'#e8b23a',cost:45,q:2,pool:{0:34,1:33,2:33}}];
+const KT=['keys','swamp','rune','rock','wild'],KN=['verde(s)','de pantano','rúnica(s)','rocosa(s)','salvaje(s)'],KC=['#3ddc66','#a7a52c','#a855f7','#b08968','#f97316'],ZN=['Pradera','Pantano','Cueva rúnica','Montaña rocosa','Selva salvaje'];
+const M=[{n:'Gacha roja',c:'#d8344c',cost:25,q:1,pool:{0:40,1:35,2:25}},{n:'Gacha verde',c:'#2fae5b',key:'keys',q:1,pool:{3:34,4:28,5:18,6:10,7:10}},{n:'Gacha del pantano',c:'#6b7a2a',key:'swamp',q:1,pool:{16:40,17:28,18:18,19:10,20:4}},{n:'Gacha rúnica',c:'#7c3aed',key:'rune',q:1,pool:{27:44,28:30,29:16,30:6,31:4}},{n:'Gacha rocosa',c:'#8d6e54',key:'rock',q:1,pool:{32:44,33:30,34:16,35:6,36:4}},{n:'Gacha salvaje',c:'#ea580c',key:'wild',q:1,pool:{56:44,57:30,58:16,59:6,60:4}},{n:'Gacha dorada (x2)',c:'#e8b23a',cost:45,q:2,pool:{0:34,1:33,2:33}}];
 let gi=0,lvl=0;
 const GOALS={win:['Gana combates',3],skill:['Usa habilidades',5],pull:['Haz tiradas de gacha',3],boss:['Vence a un jefe',1],swin:['Gana en el pantano',2],up:['Mejora mascotas',2],ev:['Invoca en el altar',1],sac:['Entrega animales en la iglesia',3]};
-const zn=()=>Math.min(3,Math.floor(S.done/5));
+const zn=()=>Math.min(4,Math.floor(S.done/5));
 const goal=t=>GOALS[t][1]*(1+(t==='boss'||t==='ev'?Math.floor(zn()/2):zn()));
 function missions(){const h=Math.floor(Date.now()/36e5);if(!S.ms||S.ms.h!==h||S.ms.list.length!==Object.keys(GOALS).length)S.ms={h,list:Object.keys(GOALS).map(t=>({t,p:0,r:1+(Math.random()<.5),done:false}))};return S.ms.list}
 const prog=(t,n=1)=>missions().forEach(q=>{if(q.t===t)q.p=Math.min(goal(t),q.p+n)});
-const RARE=[6,7,19,20,30,31,35,36],LUCK={keys:20,swamp:15,rune:15,rock:15},PRICE={keys:60,swamp:200,rune:800,rock:2500};
+const RARE=[6,7,19,20,30,31,35,36,59,60],LUCK={keys:20,swamp:15,rune:15,rock:15,wild:15},PRICE={keys:60,swamp:200,rune:800,rock:2500,wild:8000};
 const weights=m=>Object.entries(m.pool).map(([id,w])=>[+id,m.key&&S.pity[m.key]>=LUCK[m.key]&&RARE.includes(+id)?w*6:w]);
 const can=k=>{const m=M[k];return k===0&&S.free||(m.key?S[m.key]>0:S.coins>=m.cost)};
 const DECO={keys:l('M50 4Q30-8 34 10Q46 14 50 4Q58-10 68 2Q64 16 50 4','#14532d',2,'#4ade80'),swamp:l('M8 124V70M16 124V88M92 124V76M84 124V94','#4d7c0f',4)+o(8,66,4,9,'#7c4a1e')+o(92,72,4,9,'#7c4a1e')+o(50,3,20,6,'#4d7c0f')+o(52,0,6,4,'#f9a8d4'),rune:l('M50-6L62 8 50 22 38 8Z','#e9d5ff',2,'#a855f7')+l('M24 92v18l8-9-8-4M76 92l-6 9 6 9M70 101h12M44 84l6-6 6 6','#e9d5ff',2.5),rock:l('M20 14L34-4 46 8 60-6 80 14Z','#44403c',2,'#a8a29e')+l('M18 86l14 10-6 12M82 90l-12 8 8 16M44 122l6-10','#3f2d20',2.5)};
+DECO.wild=l('M50 2Q30-14 8 2Q26 14 50 2Q70-14 92 2Q74 14 50 2','#14532d',2,'#22c55e')+l('M10 34Q0 64 14 96M90 34Q100 64 86 96','#15803d',3.5)+[[6,52],[9,76],[94,48],[91,80],[14,96],[86,96]].map(([x,y])=>o(x,y,7,4,'#4ade80')).join('')+l('M20 82l9 9M80 82l-9 9M19 100l11 6M81 100l-11 6M44 80l3 8M56 80l-3 8','#1c0a02',4)+o(50,108,7,6,'#1c0a02')+[[40,100],[46,96],[54,96],[60,100]].map(([x,y])=>o(x,y,2.6,3,'#1c0a02')).join('')+o(16,122,13,6,'#166534')+o(84,122,13,6,'#166534');
 const machine=(c,k)=>`<svg viewBox="0 -10 100 140">${o(50,42,40,40,'#cfe9ff55')+[[30,58],[50,64],[70,58],[40,42],[62,42]].map((p,i)=>o(p[0],p[1],11,11,i%2?'#fff':c)).join('')+l('M18 78H82L88 124H12Z',c,4,c)+o(50,95,11,11,'#eee')+l('M42 95h16','#333')+l('M38 112h24v10H38Z','#222',3,'#222')+(DECO[k]||'')}</svg>`;
-const KEY='ruletaBestias',fresh=()=>({hfix:1,tro:{},sin:{},coins:0,keys:0,swamp:0,rune:0,rock:0,spirit:0,pity:{keys:0,swamp:0,rune:0,rock:0},inv:{},lv:{},team:[],done:0,free:1,snd:true,fast:false});
+const KEY='ruletaBestias',fresh=()=>({hfix:1,tro:{},sin:{},coins:0,keys:0,swamp:0,rune:0,rock:0,wild:0,spirit:0,pity:{keys:0,swamp:0,rune:0,rock:0,wild:0},inv:{},lv:{},team:[],done:0,free:1,snd:true,fast:false});
 let S=fresh();
 function load(d){const s=Object.assign(fresh(),d);s.pity={...fresh().pity,...d.pity};
 // cambia el Henry Supreme de la versión anterior por un Henry normal
@@ -614,7 +775,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catc
 const wait=t=>new Promise(r=>setTimeout(r,S.fast?t/2:t));
 function beep(f,d=.12){if(!S.snd)return;try{ac=ac||new AudioContext();const n=ac.createOscillator(),g=ac.createGain();n.type='square';n.frequency.value=f;g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);n.connect(g).connect(ac.destination);n.start();n.stop(ac.currentTime+d)}catch(e){}}
 const lv=id=>Math.min(10,S.lv[id]||1);
-const VAL=id=>{const b=Object.keys(EVOS).find(k=>EVOS[k].includes(id));return b===undefined?[3,8,20,50,120,300][tier(id)]*[1,3,6,10][zone(id)-1]:3*VAL(+b)};
+const VAL=id=>{const b=Object.keys(EVOS).find(k=>EVOS[k].includes(id));return b===undefined?[3,8,20,50,120,300][tier(id)]*[1,3,6,10,15][zone(id)-1]:3*VAL(+b)};
 let sell=-1;
 const stats=id=>{const m=1+.25*(lv(id)-1),p=T[id];return{hp:Math.round(p[1]*m),atk:Math.round(p[2]*m)}};
 const inTeam=id=>S.team.filter(x=>x===id).length;
@@ -649,18 +810,23 @@ v.addEventListener('input',e=>{if(e.target.id==='ftext')draft=e.target.value});
 if(globalThis.window)setInterval(()=>{if(screen==='game'&&tab==='foro'&&!document.hidden)loadFeed()},4000);
 let ordOpen=false,reply=null,msgs={};
 function navBar(){const b=(k,l)=>btn('tab:'+k,l,busy,tab===k?'on':''),bang=pending()?'<span class="bang">!</span>':'';
-return`<div class="nav">${b('gacha','Gachas')}${b('team','Mascotas')}${b('fight','Combate')}${b('altar','Altar')}${b('church','Iglesia')}${b('mis','Misiones'+bang)}</div>`}
+return`<div class="nav">${b('gacha','Gachas')}${b('team','Mascotas')}${b('altar','Altar')}${b('fight','Combate')}${b('mis','Misiones'+bang)}${b('church','Iglesia')}</div>`}
 // ── perfiles públicos ──
 const url=p=>DB.replace(/\/$/,'')+'/'+p+'.json';
 function syncProfile(){
 if(!DB||!S.foro)return;
 if(!S.foro.id){S.foro.id=Math.random().toString(36).slice(2,12)+Date.now().toString(36);save()}
 const top=Number.isInteger(S.top)?S.top:S.done-1;
+const copy={...S,inf:false};delete copy.foro;delete copy.bk;if(S.inf&&S.bk)MONEY.forEach((k,i)=>copy[k]=S.bk[i]||0);
+fetch(url('partidas/'+S.foro.id),{method:'PUT',body:JSON.stringify(btoa(unescape(encodeURIComponent(JSON.stringify(copy)))))}).catch(()=>{});
 return fetch(url('perfiles/'+S.foro.id),{method:'PUT',body:JSON.stringify({n:S.foro.n,a:S.foro.a,team:S.last||S.team,rival:top,ts:{'.sv':'timestamp'}})}).catch(()=>{})}
 async function profile(key){
 const m=msgs[key];if(!m)return;
 const x=document.createElement('div');x.className='shout tuto perfil';
-const show=h=>{x.innerHTML=`<div>${face(m.a)}</div><h2>${esc(m.n)}</h2>${h}<button>Cerrar</button>`;x.querySelector('button').onclick=()=>x.remove()};
+const show=h=>{x.innerHTML=`<div>${face(m.a)}</div><h2>${esc(m.n)}</h2>${h}${S.inf&&m.p?'<button class="copy">📋 Copiar su código de partida</button><textarea class="code" readonly hidden></textarea>':''}<button class="close">Cerrar</button>`;x.querySelector('.close').onclick=()=>x.remove();
+const b=x.querySelector('.copy');if(b)b.onclick=async()=>{let code=null;try{const r=await fetch(url('partidas/'+m.p));if(r.ok)code=await r.json()}catch(e){}
+if(typeof code!=='string'){b.textContent='Aún no hay partida de este jugador';return}
+const t=x.querySelector('.code');t.value=code;t.hidden=false;t.select();try{await navigator.clipboard.writeText(code);b.textContent='¡Código copiado!'}catch(e){b.textContent='Mantén pulsado el cuadro y copia'}}};
 show('<p>Cargando perfil…</p>');document.body.append(x);
 let p=null;if(/^[a-z0-9]+$/.test(m.p||''))try{const r=await fetch(url('perfiles/'+m.p));if(r.ok)p=await r.json()}catch(e){}
 if(!p)return show('<p>Este jugador aún no tiene perfil disponible.</p>');
@@ -671,18 +837,19 @@ foro:foroPage,
 col:()=>{const all=T.map((t,i)=>i),n=all.filter(i=>i in S.inv).length;return`<h2>Colección ${n}/${all.length}</h2><div class="dex">${all.map(i=>i in S.inv?`<div class="card">${pic(i)}<b>${T[i][0]}</b><em class="r${tier(i)}">${RAR[tier(i)]}</em></div>`:'<div class="card no"><span class="q">?</span><b>???</b></div>').join('')}</div>`},
 church:()=>{const total=Object.values(S.inv).reduce((a,b)=>a+b,0),flame=x=>`<g class="flame">${o(x,66,3,6,'#ffb300')+o(x,68,1.5,3,'#fff3b0')}</g>`+l(`M${x} 74v20`,'#f4ecd8',7);
 const win=`<svg class="nave" viewBox="0 0 200 110">${l('M60 104V46Q60 10 100 4Q140 10 140 46V104Z','#d6b25e',5,'#1b1030')}${['#ef4444','#3b82f6','#22c55e','#f59e0b','#a855f7','#06b6d4'].map((c,i)=>`<path d="M100 48L${[66,66,100,134,134,100][i]} ${[96,40,12,40,96,100][i]} L${[66,100,134,134,100,66][i]} ${[40,12,40,96,100,96][i]}Z" fill="${c}" stroke="#1b1030" stroke-width="3"/>`).join('')}${l('M100 26v48M82 42h36','#fff8d6',7)+flame(18)+flame(38)+flame(162)+flame(182)}</svg>`;
-const ex=[['keys','spirit',8,'ex:keys'],['swamp','spirit',60,'ex:swamp'],['swamp','keys',10,'ex:ten'],['rune','swamp',10,'ex:sr'],['rock','rune',10,'ex:rr']];
-const nm={keys:'verde',swamp:'pantano',rune:'rúnica',rock:'rocosa',spirit:'espíritu'},col=k=>k==='spirit'?'#c4b5fd':KC[KT.indexOf(k)];
-return`<div class="temple">${win}<h2>Iglesia de las almas</h2><div class="soul">✦ ${S.spirit}<small>monedas espirituales</small></div></div><h2>Altar de cambios</h2>`+ex.map(([to,from,n,a])=>`<div class="trade"><span style="--c:${col(from)}">${n} ${nm[from]}</span><i>➜</i><span style="--c:${col(to)}">1 ${nm[to]}</span>${btn(a,'Cambiar',S[from]<n)}</div>`).join('')+`<h2>Ofrendas</h2><div class="offer">`+Object.keys(S.inv).map(Number).filter(id=>S.inv[id]>0&&id<47).map(id=>`<div class="niche">${pic(id)}<b>${T[id][0]} ×${S.inv[id]}</b><small>${RAR[tier(id)]} · Nivel ${zone(id)}</small><em class="r${tier(id)}">+${VAL(id)} ✦</em>${btn('sell:'+id,sell===id?'¿Seguro?':'Ofrendar 1',total<2)}${btn('all:'+id,sell===-id-100?'¿Seguro?':`Todos ×${S.inv[id]}`,total<2)}</div>`).join('')+'</div>'},
-mis:()=>{const l=missions();return trophies()+`<h2>Misiones</h2><p>Nuevas misiones en ${60-new Date().getMinutes()} min</p>`+l.map((q,i)=>`<div class="card"><b>${GOALS[q.t][0]}: ${q.p}/${goal(q.t)}</b><br>Premio: ${q.r} llave(s) ${KN[Math.min(3,Math.floor(S.done/5))]}<br>${!q.done&&q.p>=goal(q.t)?'<span class="bang">!</span>':''}${btn('claim:'+i,q.done?'Cobrada':'Cobrar',q.done||q.p<goal(q.t))}</div>`).join('')},
-gacha:()=>{const k=gi,m=M[k],ws=weights(m),tot=ws.reduce((t,x)=>t+x[1],0),luck=m.key?S.pity[m.key]:0;return`<p>${got.length?'':'Cambia de máquina con las flechas'}</p><div class="row pop">${got.map(id=>`<div>${pic(id)}<br><b>¡${T[id][0]}!</b></div>`).join('')}</div><div class="card k-${m.key||'coin'}"><div class="row" style="align-items:center">${btn('g:-1','◀',busy)}<div><b>${m.n}</b><div class="gm" id="g${k}">${machine(m.c,m.key)}</div></div>${btn('g:1','▶',busy)}</div><p>${M.map((_,j)=>j===k?'●':'○').join(' ')}</p>${btn('p'+k,k===0&&S.free?'Tirada gratis':m.key?`Tirar (1 llave ${['verde','de pantano','rúnica','rocosa'][KT.indexOf(m.key)]})`:`Tirar (${m.cost} monedas)`,busy||!can(k))}${m.key?`<p>Barra de suerte ${luck}/${LUCK[m.key]}${luck>=LUCK[m.key]?' · ¡LLENA! Más posibilidad de raros':''}</p><div class="bar"><i style="width:${luck/LUCK[m.key]*100}%;background:#e8b23a"></i></div>`:''}${S.tro.x3?btn('tri:'+k,'Tirar x3',busy||(m.key?S[m.key]<3:S.coins<m.cost*3)):''}${m.key?'<br>'+btn('buy:'+m.key,`Comprar 1 llave (${PRICE[m.key]} monedas)`,busy||S.coins<PRICE[m.key]):''}${S.inf?'<p><b>Modo creador: elige qué te toca</b></p>'+ws.map(([id])=>btn('pick:'+id,T[id][0],busy)).join(''):''}<br><small>${ws.map(([id,w])=>`${T[id][0]} ${Math.round(w/tot*100)}%`).join(' · ')}</small></div>`},
+const ex=[['keys','spirit',8,'ex:keys'],['swamp','spirit',60,'ex:swamp'],['swamp','keys',10,'ex:ten'],['rune','swamp',10,'ex:sr'],['rock','rune',10,'ex:rr'],['wild','rock',10,'ex:wr']];
+const nm={keys:'verde',swamp:'pantano',rune:'rúnica',rock:'rocosa',wild:'salvaje',spirit:'espíritu'},col=k=>k==='spirit'?'#c4b5fd':KC[KT.indexOf(k)];
+return`<div class="temple">${win}<h2>Iglesia de las almas</h2><div class="soul">✦ ${S.spirit}<small>monedas espirituales</small></div></div><h2>Altar de cambios</h2>`+ex.map(([to,from,n,a])=>`<div class="trade"><span style="--c:${col(from)}">${n} ${nm[from]}</span><i>➜</i><span style="--c:${col(to)}">1 ${nm[to]}</span>${btn(a,'Cambiar',S[from]<n)}</div>`).join('')+`<h2>Ofrendas</h2><div class="offer">`+Object.keys(S.inv).map(Number).filter(id=>S.inv[id]>0&&(id<47||id>55&&id<66)).map(id=>`<div class="niche">${pic(id)}<b>${T[id][0]} ×${S.inv[id]}</b><small>${RAR[tier(id)]} · Nivel ${zone(id)}</small><em class="r${tier(id)}">+${VAL(id)} ✦</em>${btn('sell:'+id,sell===id?'¿Seguro?':'Ofrendar 1',total<2)}${btn('all:'+id,sell===-id-100?'¿Seguro?':`Todos ×${S.inv[id]}`,total<2)}</div>`).join('')+'</div>'},
+mis:()=>{const l=missions(),bang='<span class="bang">!</span>';return btn('dt',(openT?'▲':'▼')+' 🏆 Trofeos'+(TROPHIES.some(t=>!t.got()&&t.ok())?bang:''),false,'drop')+(openT?trophies():'')+btn('dm',(openM?'▲':'▼')+' 📜 Misiones'+(l.some(q=>!q.done&&q.p>=goal(q.t))?bang:''),false,'drop')+(openM?`<p>Nuevas misiones en ${60-new Date().getMinutes()} min</p>`+l.map((q,i)=>`<div class="card"><b>${GOALS[q.t][0]}: ${q.p}/${goal(q.t)}</b><br>Premio: ${q.r} llave(s) ${KN[Math.min(4,Math.floor(S.done/5))]}<br>${!q.done&&q.p>=goal(q.t)?'<span class="bang">!</span>':''}${btn('claim:'+i,q.done?'Cobrada':'Cobrar',q.done||q.p<goal(q.t))}</div>`).join(''):'')},
+gacha:()=>{const k=gi,m=M[k],ws=weights(m),tot=ws.reduce((t,x)=>t+x[1],0),luck=m.key?S.pity[m.key]:0;return`<p>${got.length?'':'Cambia de máquina con las flechas'}</p><div class="row pop">${got.map(id=>`<div>${pic(id)}<br><b>¡${T[id][0]}!</b></div>`).join('')}</div><div class="card k-${m.key||'coin'}"><div class="row" style="align-items:center">${btn('g:-1','◀',busy)}<div><b>${m.n}</b><div class="gm" id="g${k}">${machine(m.c,m.key)}</div></div>${btn('g:1','▶',busy)}</div><p>${M.map((_,j)=>j===k?'●':'○').join(' ')}</p>${btn('p'+k,k===0&&S.free?'Tirada gratis':m.key?`Tirar (1 llave ${['verde','de pantano','rúnica','rocosa','salvaje'][KT.indexOf(m.key)]})`:`Tirar (${m.cost} monedas)`,busy||!can(k))}${m.key?`<p>Barra de suerte ${luck}/${LUCK[m.key]}${luck>=LUCK[m.key]?' · ¡LLENA! Más posibilidad de raros':''}</p><div class="bar"><i style="width:${luck/LUCK[m.key]*100}%;background:#e8b23a"></i></div>`:''}${S.tro.x3?btn('tri:'+k,'Tirar x3',busy||(m.key?S[m.key]<3:S.coins<m.cost*3)):''}${m.key?'<br>'+btn('buy:'+m.key,`Comprar 1 llave (${PRICE[m.key]} monedas)`,busy||S.coins<PRICE[m.key]):''}${S.inf?'<p><b>Modo creador: elige qué te toca</b></p>'+ws.map(([id])=>btn('pick:'+id,T[id][0],busy)).join(''):''}<br><small>${ws.map(([id,w])=>`${T[id][0]} ${Math.round(w/tot*100)}%`).join(' · ')}</small></div>`},
 team:()=>`<div class="card">${btn('ord',(ordOpen?'▲':'▼')+' Orden de batalla '+S.team.length+'/3')}${ordOpen?S.team.map((id,i)=>`<div class="slot"><b>${i+1}º</b>${pic(id)}<span>${T[id][0]}</span>${btn('mv:'+i+':-1','▲',i===0)}${btn('mv:'+i+':1','▼',i===S.team.length-1)}</div>`).join(''):''}</div>`+(Object.keys(S.inv).filter(k=>S.inv[k]>0).map(Number).map(id=>{const s=stats(id),p=T[id],n=inTeam(id);return`<div class="card">${pic(id)}<br><em class="r${tier(id)}">${RAR[tier(id)]}</em><br><b>${p[0]}</b> ×${S.inv[id]} · nv.${lv(id)}<br>${s.hp} vida, ${s.atk} ataque<br><small>${p[3]}: ${p[4]}</small><br>${btn('add:'+id,'Añadir',S.team.length>=3||n>=S.inv[id])}${btn('rem:'+id,'Quitar ('+n+')',!n)}${btn('up:'+id,lv(id)>=10?'Nivel máximo':'Mejorar '+20*lv(id),lv(id)>=10||S.coins<20*lv(id))}</div>`}).join('')||'<p>Haz tu primera tirada.</p>'),
 altar:()=>sec&&S.tro.secret?secretBox():(S.tro.secret?btn('secv','🖤 Combinaciones secretas'):'')+`<div class="altar"><h2>Altar de sangre</h2>${star}<p>Junta 3 iguales e invoca su evolución.</p></div>`+Object.keys(EVOS).map(Number).filter(id=>id!==54||54 in S.inv).map(id=>`<div class="card mini">${pic(id)} → ${EVOS[id].map(x=>x in S.inv?pic(x):'<b class="q">?</b>').join('')}<br><b>${EVOS[id].map(x=>x in S.inv?T[x][0]:'???').join(' o ')}</b><br>${T[id][0]} ${S.inv[id]||0}/3 ${btn('ev:'+id,'Invocar',busy||(S.inv[id]||0)<3)}</div>`).join(''),
-fight:()=>{const need=lvl*5;return`<div class="row">${btn('l:'+(lvl-1),'◀',!lvl)}<div class="card"><b>Nivel ${lvl+1}</b><br>${ZN[lvl]}</div>${btn('l:'+(lvl+1),'▶',lvl>2)}</div>`+(S.done<need?`<p>Vence al jefe del nivel ${lvl} para abrirlo.</p>`:'')+E.slice(need,need+5).map((e,n)=>{const i=need+n;return`<div class="card"><div class="foe">${i>S.done?'':pic(e[0])}</div><b>${n===4?'Jefe: ':''}${T[e[0]][0]}</b><br><small>${e[1]} vida, ${e[2]} ataque, ${e[3]} monedas<br>Llaves: ${e[7]}<br>${e[5]}: ${e[6]}</small><br>${btn('go:'+i,i>S.done?'Bloqueado':'Luchar',i>S.done||!S.team.length)}</div>`}).join('')}};
+fight:()=>{const need=lvl*5;return`<div class="row">${btn('l:'+(lvl-1),'◀',!lvl)}<div class="card"><b>Nivel ${lvl+1}</b><br>${ZN[lvl]}</div>${btn('l:'+(lvl+1),'▶',lvl>3)}</div>`+(S.done<need?`<p>Vence al jefe del nivel ${lvl} para abrirlo.</p>`:'')+E.slice(need,need+5).map((e,n)=>{const i=need+n;return`<div class="card"><div class="foe">${i>S.done?'':pic(e[0])}</div><b>${n===4?'Jefe: ':''}${T[e[0]][0]}</b><br><small>${e[1]} vida, ${e[2]} ataque, ${e[3]} monedas<br>Llaves: ${e[7]}<br>${e[5]}: ${e[6]}</small><br>${btn('go:'+i,i>S.done?'Bloqueado':'Luchar',i>S.done||!S.team.length)}</div>`}).join('')}};
 const star=`<svg viewBox="0 0 100 100">${l('M50 50m-46 0a46 46 0 1 0 92 0a46 46 0 1 0-92 0','#b8001f',2)+l('M50 96L23 13 94 64H6L77 13Z','#ff1f3d',2.5)}</svg>`;
 const WEB=/(netlify\.app|github\.io)$/.test((globalThis.location||{}).hostname||'');
-const MONEY=['coins','keys','swamp','rune','rock'];
+const MONEY=['coins','keys','swamp','rune','rock','wild'];
 let sec=false;
+[56,57,58,59,60].forEach(i=>EVOS[i]=[i+5]);
 const TROPHIES=[
 {n:'Rama evolutiva',d:'Consigue las dos evoluciones del Renacuajo',r:'Tritón',got:()=>S.tro.triton,ok:()=>21 in S.inv&&22 in S.inv},
 {n:'Novato estancado',d:'Ten a la vez, a nivel 10: Paloma, Albatross, Pez dorado, Piraña, Ratón y Zarigüeya',r:'Tirar de 3 en 3 en los gachas',got:()=>S.tro.x3,ok:()=>[1,9,2,10,0,8].every(i=>S.inv[i]>0&&lv(i)>=10)},
@@ -691,29 +858,30 @@ const TROPHIES=[
 {n:'Velocista',d:'Derrota a un rival con 2 ataques o menos',r:'Botón X2 de velocidad',got:()=>S.tro.x2,ok:()=>S.quick},
 ...[500,2000,6000,20000].map((c,n)=>({n:`Nivel ${n+1} completado`,d:`Vence al jefe del nivel ${n+1}`,r:`${c} monedas`,coins:c,got:()=>S.tro['n'+n],ok:()=>S.done>=5*(n+1)})),
 {n:'Más de 100 tiradas',d:'Haz más de 100 tiradas de gacha',get r(){return`Henry, un hipopótamo bebé (llevas ${S.pulls||0} tiradas)`},got:()=>S.tro.henry,ok:()=>(S.pulls||0)>100}];
-const trophies=()=>'<h2>🏆 Trofeos</h2>'+TROPHIES.map((t,i)=>{const got=t.got(),ok=t.ok(),hide=t.secret&&!got&&!ok;return`<div class="card">${ok&&!got?'<span class="bang">!</span>':''}<b>${hide?'Trofeo secreto ???':t.n}</b><br><small>${hide?'Pista: enfrenta tu Mantis contra enemigos poderosos':t.d}<br>Recompensa: ${hide?'???':t.r}</small><br>${got?'<b>✔ Conseguido</b>':t.secret?(ok?'<b>Ve al Altar de sangre…</b>':''):btn('tro:'+i,ok?'Reclamar':'Bloqueado',!ok)}</div>`}).join('');
+let openT=false,openM=false;
+const trophies=()=>TROPHIES.map((t,i)=>{const got=t.got(),ok=t.ok(),hide=t.secret&&!got&&!ok;return`<div class="card">${ok&&!got?'<span class="bang">!</span>':''}<b>${hide?'Trofeo secreto ???':t.n}</b><br><small>${hide?'Pista: enfrenta tu Mantis contra enemigos poderosos':t.d}<br>Recompensa: ${hide?'???':t.r}</small><br>${got?'<b>✔ Conseguido</b>':t.secret?(ok?'<b>Ve al Altar de sangre…</b>':''):btn('tro:'+i,ok?'Reclamar':'Bloqueado',!ok)}</div>`}).join('');
 const pending=()=>missions().some(q=>!q.done&&q.p>=goal(q.t))||TROPHIES.some(t=>!t.got()&&t.ok());
-const COMBOS={t:[[47,21,22],48],m:[[7,7,7],49],ma:[[50,33,28],51],g:[[50,35,39],52],a:[[9,9,9],53],h:[[54,26,26],55]};
+const COMBOS={t:[[47,21,22],48],m:[[7,7,7],49],ma:[[50,33,28],51],g:[[50,35,39],52],a:[[9,9,9],53],h:[[54,26,26],55],cg:[[36,36,0],66],ch:[[36,36,3],67],fh:[[35,35,35],[68,69]],cm:[[7,23,10],70]};
 const canMix=need=>need.every(i=>(S.inv[i]||0)>=need.filter(j=>j===i).length);
-const secretBox=()=>btn('secv','◀ Altar de sangre')+`<div class="altar black"><h2>Combinaciones secretas</h2>${star}<p>El círculo de sangre negra</p></div>`+Object.entries(COMBOS).filter(([k])=>k!=='h'||54 in S.inv||55 in S.inv).map(([k,[need,to]])=>`<div class="card mini">${need.map(pic).join(' + ')} → ${to in S.inv?pic(to):'<b class="q">?</b>'}<br><b>${to in S.inv?T[to][0]:'???'}</b><br><small>${need.map(i=>`${T[i][0]} (${Math.min(S.inv[i]||0,1)?S.inv[i]:0})`).join(' + ')}</small><br>${btn('sec:'+k,'Invocar',busy||!canMix(need))}</div>`).join('');
+const secretBox=()=>btn('secv','◀ Altar de sangre')+`<div class="altar black"><h2>Combinaciones secretas</h2>${star}<p>El círculo de sangre negra</p></div>`+Object.entries(COMBOS).filter(([k])=>k!=='h'||54 in S.inv||55 in S.inv).map(([k,[need,to]])=>`<div class="card mini">${need.map(pic).join(' + ')} → ${[to].flat().map(t=>t in S.inv?pic(t):'<b class="q">?</b>').join('')}<br><b>${[to].flat().map(t=>t in S.inv?T[t][0]:'???').join(' o ')}</b><br><small>${need.map(i=>`${T[i][0]} (${Math.min(S.inv[i]||0,1)?S.inv[i]:0})`).join(' + ')}</small><br>${btn('sec:'+k,'Invocar',busy||!canMix(need))}</div>`).join('');
 function ritual(parts,html,after){busy=true;const x=document.createElement('div');x.className='rit';
 x.innerHTML=`<div class="stage">${star}<div class="orbit">${parts.map((id,n)=>`<span style="--a:${n*120}deg">${pic(id)}</span>`).join('')}</div>${Array.from({length:24},(_,n)=>`<i style="left:${n*37%100}%;animation-delay:${n%8*.3}s"></i>`).join('')}<div class="flash"></div><div class="born">${html}<button>Continuar</button></div></div>`;
 document.body.append(x);x.querySelector('button').onclick=()=>{x.remove();busy=false;after&&after();render()};
 [70,90,120,160,220].forEach((f,n)=>setTimeout(()=>beep(f,.5),n*600));setTimeout(()=>beep(880,1),3300)}
 function unlockSecret(){if(S.tro.secret||busy||!TROPHIES[2].ok())return;S.tro.secret=true;save();ritual([7,7,7],`${pic(7)}<h2>🏆 Mantis Pecadora</h2><p>Has ganado todo el nivel 2 con una Mantis sin evolucionar. ¡Se han desbloqueado las combinaciones secretas! Entra con el botón «Combinaciones secretas» del altar.</p>`)}
-function secret(k){const [need,to]=COMBOS[k];if(busy||!S.tro.secret||!canMix(need))return;
+function secret(k){const [need,out]=COMBOS[k],opts=[out].flat(),to=opts[Math.floor(Math.random()*opts.length)];if(busy||!S.tro.secret||!canMix(need))return;
 need.forEach(i=>S.inv[i]--);S.inv[to]=(S.inv[to]||0)+1;[...new Set(need)].forEach(i=>{while(inTeam(i)>S.inv[i])S.team.splice(S.team.indexOf(i),1)});if(S.team.length<3)S.team.push(to);prog('ev');save();ritual(need,`${pic(to)}<h2>¡${T[to][0]}!</h2>`)}
 const TUTO=[['Gachas','Tira para conseguir animales. Cambia de máquina con las flechas.'],['Mascotas','Elige hasta 3 y súbelas de nivel (máximo 10).'],['Combate','Atacan por turnos. Ganar da monedas y llaves.'],['Altar','3 animales iguales se evolucionan.'],['Misiones','Se renuevan cada hora. Los trofeos dan premios únicos.'],['Iglesia','Ofrenda animales por monedas espirituales y cámbialas por llaves.']];
 $('#help').onclick=()=>{const x=document.createElement('div');x.className='shout tuto';x.innerHTML=`<h2>Cómo jugar</h2>${TUTO.map(([a,b])=>`<p><b>${a}:</b> ${b}</p>`).join('')}<button>Entendido</button>`;x.querySelector('button').onclick=()=>x.remove();document.body.append(x)};
 function render(){if(!S.tro.x2)S.fast=false;if(S.inf)MONEY.forEach(k=>S[k]=999999);
 if(screen==='start'){v.innerHTML=`<h1>Gacha de bestias</h1><div>${[0,1,2].map(pic).join('')}</div><p>${btn('play','Jugar')}<br>${btn('opts','Ajustes')}</p>${opts?settings():''}`;return}
 if(screen==='fight')return fightView();
-v.innerHTML=`<p>${btn('home','Inicio')}${btn('opts','Ajustes')}<br>${btn('tab:col','📖 Colección',busy,tab==='col'?'side on':'side')}${btn('tab:foro','💬 Foro',busy,tab==='foro'?'side on':'side')}<span class="hud">${[['#ffc83d',S.coins,'Monedas',0],['#3ddc66',S.keys,'Llaves verdes',1],['#a7a52c',S.swamp,'Pantano',1],['#a855f7',S.rune,'Rúnicas',1],['#b08968',S.rock,'Rocosas',1],['#c4b5fd',S.spirit,'Espíritu',0]].map(([c,n,t,k])=>`<span style="--c:${c}"><svg class="ic" viewBox="0 0 32 32">${k?l('M14 16H29M23 16v7M28 16v6',c,5)+`<circle cx="9" cy="16" r="6" fill="none" stroke="${c}" stroke-width="5"/>`:`<circle cx="16" cy="16" r="13" fill="${c}" stroke="#a86500" stroke-width="3"/><path d="M16 8l2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z" fill="#fff3b0"/>`}</svg><b>${S.inf&&t!=='Espíritu'?'∞':n}</b><small>${t}</small></span>`).join('')}</span></p>${opts?settings():''}${navBar()}${pages[tab]()}`;
+v.innerHTML=`<p>${btn('home','Inicio')}${btn('opts','Ajustes')}<br>${btn('tab:col','📖 Colección',busy,tab==='col'?'side on':'side')}${btn('tab:foro','💬 Foro',busy,tab==='foro'?'side on':'side')}<span class="hud">${[['#ffc83d',S.coins,'Monedas',0],['#3ddc66',S.keys,'Llaves verdes',1],['#a7a52c',S.swamp,'Pantano',1],['#a855f7',S.rune,'Rúnicas',1],['#b08968',S.rock,'Rocosas',1],['#f97316',S.wild,'Salvajes',1]].map(([c,n,t,k])=>`<span style="--c:${c}"><svg class="ic" viewBox="0 0 32 32">${k?l('M14 16H29M23 16v7M28 16v6',c,5)+`<circle cx="9" cy="16" r="6" fill="none" stroke="${c}" stroke-width="5"/>`:`<circle cx="16" cy="16" r="13" fill="${c}" stroke="#a86500" stroke-width="3"/><path d="M16 8l2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z" fill="#fff3b0"/>`}</svg><b>${S.inf&&t!=='Espíritu'?'∞':n}</b><small>${t}</small></span>`).join('')}</span></p>${opts?settings():''}${navBar()}${pages[tab]()}`;
 }
 function fightView(){
 const p=B.team[B.cur],e=E[B.i],a=T[p.id];
 const side=(id,cls,n,art,hp,max)=>`<div class="f"><b>${n}</b><div class="bar"><i id="${id}b" style="width:${hp/max*100}%"></i></div><small id="${id}t">${hp}/${max}</small><div id="${id}" class="${cls}">${art}</div></div>`;
-v.innerHTML=`${S.tro.x2?btn('fast',S.fast?'X2 activado':'X2 desactivado'):''}<div class="arena ${S.fast?'fast':''}">${side('me','',a[0],pic(p.id),p.hp,p.max)}${side('op','foe',T[e[0]][0],pic(e[0]),B.ehp,e[1])}</div><div class="row mini">${B.team.map((q,k)=>`<div class="card" style="opacity:${q.hp?1:.3};${k===B.cur?'outline:3px solid #e8b23a':''}">${pic(q.id)}<br><small>${q.hp}/${q.max}</small>${k===B.block?'<br><b>🚫 Callado</b>':''}</div>`).join('')}</div><p id="log">${B.log}</p><p class="fx">${[B.paral&&`⚡ Parálisis: ${B.paral}`,B.poisonT&&`☠ Veneno x${B.poison}: ${B.poisonT}`,B.mute&&`🔇 Anulado: ${B.mute}`,B.stun&&`😨 Rival sin atacar: ${B.stun}`,p.ven&&`☠ ${a[0]} envenenado: ${p.ven}`].filter(Boolean).map(t=>`<span>${t} turnos</span>`).join('')}</p>${B.end?btn('back','Continuar'):btn('hit','Atacar',B.busy)+btn('sp',a[3]+(p.cd?` (${p.cd})`:''),B.busy||p.cd>0||a[5]==='revenge'&&B.team.every(q=>q.hp))+'<p><small>'+a[4]+'</small></p>'+btn('back','Huir')}`;
+v.innerHTML=`${S.tro.x2?btn('fast',S.fast?'X2 activado':'X2 desactivado'):''}<div class="arena ${S.fast?'fast':''}">${side('me','',a[0],pic(p.id),p.hp,p.max)}${side('op','foe',T[e[0]][0],pic(e[0]),B.ehp,e[1])}</div><div class="row mini">${B.team.map((q,k)=>`<div class="card" style="opacity:${q.hp?1:.3};${k===B.cur?'outline:3px solid #e8b23a':''}">${pic(q.id)}<br><small>${q.hp}/${q.max}</small>${k===B.block?'<br><b>🚫 Callado</b>':''}</div>`).join('')}</div><p id="log">${B.log}</p><p class="fx">${[B.paral&&`⚡ Parálisis: ${B.paral}`,B.poisonT&&`☠ Veneno x${B.poison}: ${B.poisonT}`,B.mute&&`🔇 Anulado: ${B.mute}`,B.stun&&`😨 Rival sin atacar: ${B.stun}`,B.bomb&&`💣 Cuenta atrás: ${B.bomb}`,B.frz&&`❄ Cero absoluto: ${B.frz}`,p.ven&&`☠ ${a[0]} envenenado: ${p.ven}`].filter(Boolean).map(t=>`<span>${t} turnos</span>`).join('')}</p>${B.end?btn('back','Continuar'):btn('hit','Atacar',B.busy)+btn('sp',a[3]+(p.cd?` (${p.cd})`:''),B.busy||p.cd>0||a[5]==='revenge'&&B.team.every(q=>q.hp))+'<p><small>'+a[4]+'</small></p>'+btn('back','Huir')}`;
 }
 function anim(id,c){const n=$('#'+id);if(!n)return;n.classList.remove(c);n.offsetWidth;n.classList.add(c)}
 function hp(id,val,max,txt,col='#fff'){const n=$('#'+id);if(!n)return;$('#'+id+'b').style.width=val/max*100+'%';$('#'+id+'t').textContent=val+'/'+max;const s=document.createElement('b');s.className='num';s.style.color=col;s.textContent=txt;n.parentNode.append(s);setTimeout(()=>s.remove(),900)}
@@ -727,23 +895,35 @@ const ended=[];b.busy=true;b.n++;if(p.cd)p.cd--;b.log=sp?`¡${a[3]}!`:`${a[0]} a
 const fx=sp?a[5]:'';
 if(fx==='stun2'){beep(330,1.4);await shout(p.id,'¡AUUUUU!','AULLIDO: el rival NO podrá atacar durante 2 turnos','howl');if(B!==b)return}
 if(sp){prog('skill');p.cd=fx==='crown'?8:4;anim('me','cast');beep(880,.3);await wait(600)}
-let hits={double:[.9,.9],dive:[1.8],swarm:[.6*b.team.reduce((t,q)=>t+(q.hp?q.atk:0),0)/p.atk],song:[.8],horn:[2.3],scythe:[1.7],frenzy:[b.ehp<max/2?3.4:1.5],acid:[1.2],kick:[Math.random()<.5?3.5:1.4],jelly:[.8],grow:[1.2],tide:[1.3],hug:[1.2],bite:[3.2],deep:[1+p.hp/p.max],paral:[1.5],lethal:[2],roll:[.7,1,1.3],devour:[2.5],vamp:[1.6],maul:[1.5],legs:Array(8).fill(.35),sting:[1.2],ram:[1.5+.5*(p.ram=(p.ram||0)+1)],sky:[2.3],rush:[p.hp<p.max/2?3.5:2],tox:[1.3],feast:[1.8],stun2:[1],revenge:[3.5],newt:[1.6],axo:[2.2],holy:[3],roar:[2],manti:[3],griffin:[4],ostrich:[.55,.55,.55,.55,.55],splash:[2],supreme:[5],alpha:[2.4],quake:[2.4],pincer:[1.8,1.8],spiral:[1.3,1.3],drop:[1],stampede:[5]}[fx]||[1];
+let hits={double:[.9,.9],dive:[1.8],swarm:[.6*b.team.reduce((t,q)=>t+(q.hp?q.atk:0),0)/p.atk],song:[.8],horn:[2.3],scythe:[1.7],frenzy:[b.ehp<max/2?3.4:1.5],acid:[1.2],kick:[Math.random()<.5?3.5:1.4],jelly:[.8],grow:[1.2],tide:[1.3],hug:[1.2],bite:[3.2],deep:[1+p.hp/p.max],paral:[1.5],lethal:[2],roll:[.7,1,1.3],devour:[2.5],vamp:[1.6],maul:[1.5],legs:Array(8).fill(.35),sting:[1.2],ram:[1.5+.5*(p.ram=(p.ram||0)+1)],sky:[2.3],rush:[p.hp<p.max/2?3.5:2],tox:[1.3],feast:[1.8],stun2:[1],revenge:[3.5],newt:[1.6],axo:[2.2],holy:[3],roar:[2],manti:[3],griffin:[4],ostrich:[.55,.55,.55,.55,.55],lives:[1.5],chaos:[.5+Math.random()*5],raft:[1],scraps:[1],bomb:[1],relay:[1.5],trade:[1],fish:[2],night:Array(Math.max(1,Math.min(8,b.n))).fill(.6),zero:[2],mud:[1],tongue:[2],phoenix:[3],storm:[.9,.9,.9,.9,.9],punch:[6],splash:[2],supreme:[5],alpha:[2.4],quake:[2.4],pincer:[1.8,1.8],spiral:[1.3,1.3],drop:[1],stampede:[5]}[fx]||[1];
 let total=0;
 for(const m of hits){
  if(!b.ehp)break;
- let d=r(p.atk*m*b.vuln);
+ let d=r(p.atk*m*b.vuln*(b.frz?2:1)*(b.boost&&b.boostBy!==p?b.boost:1));if(fx==='scraps')d+=Math.round((max-b.ehp)*.06);
  if(fx==='blood')d+=Math.round(max*.07);if(fx==='maul')d+=Math.round(p.max*.1);if(fx==='sting')d+=Math.round(b.ehp*.12);if(fx==='drop')d+=Math.round(b.ehp*.12);
- if(b.weak)d=Math.round(d/2);const pierce=fx==='sky'||fx==='pincer'||fx==='griffin';if(type==='shell'&&!pierce)d=Math.round(d*.75);if(type==='thick'&&!pierce)d=Math.min(d,Math.round(max*.08));if(type==='evade'&&!pierce&&Math.random()<.4&&!b.mute)d=0;
+ if(b.weak)d=Math.round(d/2);const pierce=fx==='sky'||fx==='pincer'||fx==='griffin';if(type==='shell'&&!pierce)d=Math.round(d*.75);if(type==='thick'&&!pierce)d=Math.min(d,Math.round(max*.08));if(type==='slip'&&!b.mute&&b.n%3===0&&!pierce)d=0;if(type==='evade'&&!pierce&&Math.random()<.4&&!b.mute)d=0;
  if(fx==='lethal'&&b.ehp<max*.25)d=b.ehp;
  anim('me','lunge');await wait(230);if(B!==b)return;
  total+=d;hitFoe(d);beep(220);await wait(400);
 }
-b.weak=false;
+b.weak=false;if(b.boost&&b.boostBy!==p)b.boost=0;
 if(type==='thorns'&&!b.mute)p.hp=Math.max(1,p.hp-Math.round(Math.min(total*.25,p.max*.25)));
 if(fx==='stun2')b.stun=2;
 if(fx==='silence')b.mute=5;
 if(fx==='splash')b.team.forEach(q=>heal(q,q.max*.1));
 if(fx==='supreme')b.stun=1;
+if(fx==='lives'&&!p.used){p.used=1;p.lives=1}
+if(fx==='raft'){const al=b.team.filter(q=>q.hp),avg=al.reduce((t,q)=>t+q.hp/q.max,0)/al.length;al.forEach(q=>q.hp=Math.min(q.max,Math.round(q.max*(avg+.15))))}
+if(fx==='bomb'){b.bomb=3;b.bombD=p.atk*10}
+if(fx==='relay'){b.boost=2;b.boostBy=p}
+if(fx==='trade'){const cut=Math.round(Math.min(max*.15,Math.max(0,b.ehp-max*p.hp/p.max)));if(cut)hitFoe(cut)}
+if(fx==='fish')S.coins+=500;
+if(fx==='zero')b.frz=3;
+if(fx==='mud')b.team.forEach(q=>heal(q,q.max*.25));
+if(fx==='tongue')heal(p,total);
+if(fx==='phoenix')b.team.forEach(q=>q.hp||(q.hp=Math.round(q.max*.5)));
+if(fx==='storm')b.paral=4;
+if(fx==='punch')p.cd+=2;
 if(fx==='roar')b.team.forEach(q=>q.atk=Math.round(q.atk*1.25));
 if(fx==='manti'){b.poison=3;b.poisonT=5;heal(p,p.max*.3)}
 if(fx==='newt'){heal(p,p.max*.25);b.poison=Math.min(3,b.poison+1);b.poisonT=5}
@@ -782,7 +962,7 @@ if(b.poison&&b.ehp){hitFoe(Math.round(Math.min(max*.02*b.poison,900)),'#9dff4a')
 const special=!b.mute&&b.n%3===0,rage=!b.mute&&type==='rage'&&b.ehp<max/2;
 if(p.ven&&p.hp){const vd=Math.round(p.max*.08);p.hp=Math.max(1,p.hp-vd);hp('me',p.hp,p.max,'☠ -'+vd,'#9dff4a');if(!--p.ven)ended.push(`el veneno de ${a[0]}`)}
 if(!b.ehp){}
-else if(b.stun){b.log='El rival, asustado por el aullido, no ataca.';if(!--b.stun)ended.push('el miedo del rival')}
+else if(b.stun){b.log='El rival no puede atacar.';if(!--b.stun)ended.push('el aturdimiento del rival')}
 else if(fx==='dive'||fx==='hug'||fx==='quake')b.log=`${a[0]} evita el contraataque.`;
 else if(b.paral&&Math.random()<.4)b.log='El rival está paralizado y falla.';
 else{
@@ -793,8 +973,10 @@ else{
 if(special&&type==='web')p.atk=Math.round(p.atk*.85);
 const v2=type==='snipe'&&!b.mute?b.team.filter(q=>q.hp).sort((x,y)=>x.hp-y.hp)[0]:p;
  let d=r(e[2]*b.eatk*(rage?1.4:1)*(type==='dbl'&&special?2:1)*(type==='ambush'&&b.n===1?2:1));
- if(!b.mute){if(type==='charge'&&b.n%3===0)d*=3;if(type==='berserk')d=Math.round(d*(2-b.ehp/max))}
+ if(!b.mute){if(type==='charge'&&b.n%3===0)d*=3;if(type==='scav'&&b.team.some(q=>!q.hp))d=Math.round(d*1.6);if(type==='berserk')d=Math.round(d*(2-b.ehp/max))}
  if(special&&type==='abyss')d=Math.max(d,Math.round(p.max*.4));
+ if(special&&type==='maim'){p.max=Math.round(p.max*.9);p.hp=Math.min(p.hp,p.max)}
+ if(special&&type==='deaf')b.team.forEach(q=>q.cd++);
  if(special||rage){anim('op','cast');await wait(500)}
  anim('op','lunge');await wait(230);if(B!==b)return;
  if(fx==='reflect'){hitFoe(d);b.log='¡El ataque rebota contra el rival!'}
@@ -802,6 +984,7 @@ const v2=type==='snipe'&&!b.mute?b.team.filter(q=>q.hp).sort((x,y)=>x.hp-y.hp)[0
   if(b.shield){d=Math.round(d/2);b.shield--}
   const all=type==='all'&&special;
   if(all){d=Math.round(d*.6);b.team.forEach(q=>q.hp=Math.max(0,q.hp-d))}else v2.hp=Math.max(0,v2.hp-d);
+  if(type==='claws'&&!b.mute){const o=b.team.find(q=>q!==v2&&q.hp);if(o)o.hp=Math.max(0,o.hp-Math.round(d*.6))}
   if(type==='leech'&&!b.mute){b.ehp=Math.min(max,b.ehp+d);hp('op',b.ehp,max,'+'+d,'#7dff9b')}
   if(type==='venom'&&!b.mute)p.ven=4;
   b.log=all?`¡${e[5]}! Todo tu equipo pierde ${d}.`:`${special?`¡${e[5]}! `:''}El rival quita ${d} a ${T[v2.id][0]}.`;
@@ -810,6 +993,9 @@ const v2=type==='snipe'&&!b.mute?b.team.filter(q=>q.hp).sort((x,y)=>x.hp-y.hp)[0
  }
  await wait(550);
 }
+if(b.bomb&&!--b.bomb&&b.ehp){hitFoe(b.bombD,'#ffb020');beep(90,.6);b.log+=' ¡La marca explota!';await wait(500)}
+if(b.frz)b.frz--;
+b.team.forEach(q=>{if(!q.hp&&q.lives){q.lives=0;q.hp=q.max;b.log+=` ¡${T[q.id][0]} gasta una de sus siete vidas!`}});
 if(!b.ehp){prog('win');if(b.n<=2)S.quick=1;if(b.i>4&&b.i<10&&b.team.some(q=>q.id===7))S.sin[b.i]=1;if(b.i%5===4)prog('boss');if(b.i>4&&b.i<10)prog('swin');const k=keyDrop(b.i),z=Math.floor(b.i/5),g=b.i===19?7:z&&b.i%5<4?b.i%5+2:0;S.coins+=e[3];S[KT[z]]+=k;if(g)S[KT[z-1]]+=g;S.done=Math.max(S.done,b.i+1);b.end=true;b.log=`¡Victoria! +${e[3]} monedas y ${k} llave(s) ${KN[z]}${g?` y ${g} llaves ${KN[z-1]}`:''}.`;beep(990,.5)}
 else if(b.team.every(q=>!q.hp)){S.coins+=5;b.end=true;b.log='Has perdido. Te llevas 5 monedas.'}
 else{const n=b.team.length;
@@ -828,7 +1014,7 @@ async function pull(k,t=1){
 const m=M[k],free=k===0&&S.free;if(busy||!can(k))return;if(t>1&&(m.key?S[m.key]<t:S.coins<m.cost*t))return;
 if(free&&t===1)S.free=0;else if(m.key)S[m.key]-=t;else S.coins-=m.cost*t;
 const won=[];
-for(let n=0;n<m.q*t;n++){const es=weights(m);let r=Math.random()*es.reduce((t,x)=>t+x[1],0),j=0;while((r-=es[j][1])>0)j++;const id=es[j][0];won.push(id);S.inv[id]=(S.inv[id]||0)+1;if(S.team.length<3)S.team.push(id);if(m.key)S.pity[m.key]=[7,20,31,36].includes(id)?0:Math.min(LUCK[m.key],S.pity[m.key]+1)}
+for(let n=0;n<m.q*t;n++){const es=weights(m);let r=Math.random()*es.reduce((t,x)=>t+x[1],0),j=0;while((r-=es[j][1])>0)j++;const id=es[j][0];won.push(id);S.inv[id]=(S.inv[id]||0)+1;if(S.team.length<3)S.team.push(id);if(m.key)S.pity[m.key]=[7,20,31,36,60].includes(id)?0:Math.min(LUCK[m.key],S.pity[m.key]+1)}
 S.pulls=(S.pulls||0)+t;prog('pull',m.q*t);save();busy=true;got=[];msg='';render();anim('g'+k,'shake');beep(300,.6);await wait(1300);
 busy=false;got=won;beep(990,.3);render();scrollTo(0,0);
 }
@@ -859,7 +1045,7 @@ if(c==='all'){if(sell!==-id-100){sell=-id-100;return render()}sell=-1;let n=S.in
 if(c==='sell'){if(sell!==id){sell=id;return render()}sell=-1;if(!S.inv[id])return;S.inv[id]--;S.spirit+=VAL(id);while(inTeam(id)>S.inv[id])S.team.splice(S.team.indexOf(id),1);if(!S.team.length)S.team.push(+Object.keys(S.inv).find(k=>S.inv[k]>0));prog('sac');beep(660,.3);save();return render()}
 if(c==='buy'){if(S.coins>=PRICE[x]){S.coins-=PRICE[x];S[x]++;beep(880,.3);save()}return render()}
 if(c==='pick'){if(!S.inf)return;S.inv[id]=(S.inv[id]||0)+1;if(S.team.length<3)S.team.push(id);got=[id];beep(990,.3);save();render();return scrollTo(0,0)}
-if(c==='ex'){if(x==='keys'&&S.spirit>=8){S.spirit-=8;S.keys++}else if(x==='swamp'&&S.spirit>=60){S.spirit-=60;S.swamp++}else if(x==='ten'&&S.keys>=10){S.keys-=10;S.swamp++}else if(x==='sr'&&S.swamp>=10){S.swamp-=10;S.rune++}else if(x==='rr'&&S.rune>=10){S.rune-=10;S.rock++}beep(880,.3);save();return render()}
+if(c==='ex'){if(x==='keys'&&S.spirit>=8){S.spirit-=8;S.keys++}else if(x==='swamp'&&S.spirit>=60){S.spirit-=60;S.swamp++}else if(x==='ten'&&S.keys>=10){S.keys-=10;S.swamp++}else if(x==='sr'&&S.swamp>=10){S.swamp-=10;S.rune++}else if(x==='rr'&&S.rune>=10){S.rune-=10;S.rock++}else if(x==='wr'&&S.rock>=10){S.rock-=10;S.wild++}beep(880,.3);save();return render()}
 if(c==='tro'){const t=TROPHIES[id];if(t.got()||!t.ok())return render();let art=9,txt='';
 if(id===0){S.tro.triton=true;S.inv[47]=(S.inv[47]||0)+1;if(S.team.length<3)S.team.push(47);art=47;txt='<b>Rama evolutiva</b>: has conseguido las dos evoluciones del Renacuajo. Recibes el <b>Tritón</b>.'}
 if(id===1){S.tro.x3=true;txt='<b>Novato estancado</b>: reuniste a los seis a nivel 10. Ahora puedes <b>tirar de 3 en 3</b>.'}
@@ -878,13 +1064,15 @@ if(a==='ord'){ordOpen=!ordOpen;return render()}
 if(c==='prof')return profile(x);
 if(c==='reply'){const m=msgs[x];if(m){reply={n:String(m.n).slice(0,16),t:String(m.t).slice(0,80)};render();$('#ftext').focus()}return}
 if(a==='noreply'){reply=null;return render()}
-if(c==='claim'){const q=missions()[id];if(!q.done&&q.p>=goal(q.t)){q.done=true;S[KT[Math.min(3,Math.floor(S.done/5))]]+=q.r;beep(990,.3)}save();return render()}
+if(a==='dt'){openT=!openT;return render()}
+if(a==='dm'){openM=!openM;return render()}
+if(c==='claim'){const q=missions()[id];if(!q.done&&q.p>=goal(q.t)){q.done=true;S[KT[Math.min(4,Math.floor(S.done/5))]]+=q.r;beep(990,.3)}save();return render()}
 if(c==='g'){gi=(gi+id+M.length)%M.length;got=[];return render()}
 if(c==='l'){lvl=id;return render()}
 if(a==='creator'){if($('#cc').value.trim()==='37291411'){if(!S.inf){S.bk=MONEY.map(k=>S[k]);S.inf=true}msg='¡Código aceptado! Monedas y llaves infinitas.';beep(990,.5);save()}else msg='Código incorrecto.';return render()}
 if(a==='nocreator'){S.inf=false;MONEY.forEach((k,i)=>S[k]=S.bk?S.bk[i]:0);msg='Infinito desactivado.';save();return render()}
 if(a==='save'){msg=save()?'Partida guardada. Copia el código como respaldo.':'Copia el código para conservarla.';render();const c=$('#code');c.value=btoa(JSON.stringify(S));c.select();return}
-if(a==='load'){try{const d=JSON.parse(atob($('#code').value.trim()));if(!d.inv)throw 0;S=load(d);msg='Partida cargada.';save()}catch(e){msg='Pega un código válido en el cuadro.';}return render()}
+if(a==='load'){try{const d=JSON.parse(atob($('#code').value.trim()));if(!d.inv)throw 0;const mine=S.foro;S=load(d);if(!S.foro)S.foro=mine;msg='Partida cargada.';save()}catch(e){msg='Pega un código válido en el cuadro.';}return render()}
 if(a==='play'){screen='game';opts=false;msg='';got=[]}
 else if(a==='home'){screen='start';opts=false;msg=''}
 else if(a==='opts'){opts=!opts;msg=''}
@@ -905,7 +1093,7 @@ if(c==='go'&&B.block>=0){const b=B;b.busy=true;fightView();beep(220,1.4);shout(E
 });
 render();
 // actualizaciones: SUBE VER en 1 cada vez que cambies el juego
-const VER=5,SITE='https://alexsantaboix-a11y.github.io/Gacha/';
+const VER=9,SITE='https://alexsantaboix-a11y.github.io/Gacha/';
 if(globalThis.window&&globalThis.location){
 if(WEB){
  if(window.parent!==window)window.parent.postMessage({gachaVer:VER},'*');
