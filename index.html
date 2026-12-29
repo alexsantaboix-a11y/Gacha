@@ -128,6 +128,8 @@ body:has([data-a="tab:church"].on){background:linear-gradient(#312e81,#4c1d95 60
 .avs{display:flex;flex-wrap:wrap;justify-content:center;max-height:260px;overflow:auto}#fname,#ftext{width:100%;font:inherit;padding:10px;border-radius:12px;border:3px solid #8b5cf6}#ftext{height:80px}
 .msg{display:flex;gap:8px;text-align:left}.msg .pet,.me .pet{width:54px;height:54px;flex:none}.msg p{margin:4px 0;overflow-wrap:anywhere;white-space:pre-wrap}.msg>div{min-width:0}.me{display:flex;align-items:center;justify-content:space-between}
 body:has([data-a="tab:foro"].on){background:linear-gradient(#0e7490,#164e63) fixed}
+.nav button{flex:1 0 30%;padding:11px 2px;font-size:12px}button.side{--a:#5eead4;--b:#0d9488;--s:#115e59;color:#fff}button.side.on{--a:#ff7ab6;--b:#e0115f;--s:#7a0033}
+button.ava{background:none;border:0;box-shadow:none;padding:0;margin:0;flex:none}.quote{border-left:4px solid #8b5cf6;padding:4px 8px;opacity:.8;font-size:13px;text-align:left}.msg button:not(.ava){font-size:11px;padding:6px 10px}.perfil .row{justify-content:center}.perfil .pet{width:80px;height:80px}
 </style>
 </head>
 <body>
@@ -628,23 +630,42 @@ function foroPage(){
 if(!DB)return'<div class="card"><h2>Foro</h2><p>El foro todavía no está conectado.</p></div>';
 if(!S.foro||S.foro.edit){const mine=owned();if(!mine.length)return'<div class="card">Consigue tu primer animal en Gachas para entrar al foro.</div>';if(av===null)av=S.foro?S.foro.a:mine[0];
 return`<div class="card"><h2>Tu perfil</h2><input id="fname" maxlength="16" placeholder="Nombre de jugador" value="${esc(S.foro?S.foro.n:'')}"><p>Elige tu avatar</p><div class="avs">${mine.map(i=>btn('av:'+i,pic(i),false,'pick'+(av===i?' on':''))).join('')}</div><p>${fmsg}</p>${btn('claimname','Entrar al foro')}</div>`}
-return`<div class="card me">${face(S.foro.a)}<b>${esc(S.foro.n)}</b>${btn('editme','Editar')}</div><div class="card"><textarea id="ftext" maxlength="300" placeholder="Escribe a la comunidad…">${esc(draft)}</textarea><p id="fmsg">${fmsg}</p>${btn('post','Publicar')}</div><div id="feed">${feed}</div>`}
+return`<div class="card me">${face(S.foro.a)}<b>${esc(S.foro.n)}</b>${btn('editme','Editar')}</div><div class="card">${reply?`<p class="quote">Respondiendo a <b>${esc(reply.n)}</b>: ${esc(reply.t)}</p>${btn('noreply','Cancelar respuesta')}`:''}<textarea id="ftext" maxlength="300" placeholder="Escribe a la comunidad…">${esc(draft)}</textarea><p id="fmsg">${fmsg}</p>${btn('post','Publicar')}</div><div id="feed">${feed}</div>`}
 async function loadFeed(){
 if(!DB||!S.foro)return;
 try{const r=await fetch(DB.replace(/\/$/,'')+'/foro.json?orderBy=%22%24key%22&limitToLast=60');if(!r.ok)throw 0;
 const d=await r.json()||{};
-feed=Object.keys(d).sort().reverse().map(k=>{const m=d[k];return`<div class="card msg">${face(m.a)}<div><b>${esc(m.n)}</b> <small>${new Date(m.ts).toLocaleString('es',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small><p>${esc(m.t)}</p></div></div>`}).join('')||'<p>Aún no hay mensajes. ¡Escribe el primero!</p>';
+feed=Object.keys(d).sort().reverse().map(k=>{const m=d[k];msgs[k]=m;return`<div class="card msg">${btn('prof:'+k,face(m.a),false,'ava')}<div><b>${esc(m.n)}</b> <small>${new Date(m.ts).toLocaleString('es',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small>${m.r?`<p class="quote"><b>${esc(m.r.n)}</b>: ${esc(m.r.t)}</p>`:''}<p>${esc(m.t)}</p>${btn('reply:'+k,'↩ Responder')}</div></div>`}).join('')||'<p>Aún no hay mensajes. ¡Escribe el primero!</p>';
 }catch(e){feed='<p>No se pudo cargar el foro. Revisa tu conexión.</p>'}
 const f=$('#feed');if(f)f.innerHTML=feed}
 async function post(){
 const t=draft.trim();if(!t)return;
 if(Date.now()-lastPost<5000){fmsg='Espera unos segundos antes de publicar otra vez.';return render()}
-lastPost=Date.now();
-try{const r=await fetch(DB.replace(/\/$/,'')+'/foro.json',{method:'POST',body:JSON.stringify({n:S.foro.n,a:S.foro.a,t,ts:{'.sv':'timestamp'}})});if(!r.ok)throw 0;draft='';fmsg=''}
+lastPost=Date.now();syncProfile();
+try{const r=await fetch(DB.replace(/\/$/,'')+'/foro.json',{method:'POST',body:JSON.stringify({n:S.foro.n,a:S.foro.a,t,p:S.foro.id,...(reply?{r:reply}:{}),ts:{'.sv':'timestamp'}})});if(!r.ok)throw 0;draft='';reply=null;fmsg=''}
 catch(e){fmsg='No se pudo publicar. Inténtalo de nuevo.'}
 render();loadFeed()}
 v.addEventListener('input',e=>{if(e.target.id==='ftext')draft=e.target.value});
 if(globalThis.window)setInterval(()=>{if(screen==='game'&&tab==='foro'&&!document.hidden)loadFeed()},4000);
+let ordOpen=false,reply=null,msgs={};
+function navBar(){const b=(k,l)=>btn('tab:'+k,l,busy,tab===k?'on':''),bang=pending()?'<span class="bang">!</span>':'';
+return`<div class="nav">${b('gacha','Gachas')}${b('team','Mascotas')}${b('fight','Combate')}${b('altar','Altar')}${b('church','Iglesia')}${b('mis','Misiones'+bang)}</div>`}
+// ── perfiles públicos ──
+const url=p=>DB.replace(/\/$/,'')+'/'+p+'.json';
+function syncProfile(){
+if(!DB||!S.foro)return;
+if(!S.foro.id){S.foro.id=Math.random().toString(36).slice(2,12)+Date.now().toString(36);save()}
+const top=Number.isInteger(S.top)?S.top:S.done-1;
+return fetch(url('perfiles/'+S.foro.id),{method:'PUT',body:JSON.stringify({n:S.foro.n,a:S.foro.a,team:S.last||S.team,rival:top,ts:{'.sv':'timestamp'}})}).catch(()=>{})}
+async function profile(key){
+const m=msgs[key];if(!m)return;
+const x=document.createElement('div');x.className='shout tuto perfil';
+const show=h=>{x.innerHTML=`<div>${face(m.a)}</div><h2>${esc(m.n)}</h2>${h}<button>Cerrar</button>`;x.querySelector('button').onclick=()=>x.remove()};
+show('<p>Cargando perfil…</p>');document.body.append(x);
+let p=null;if(/^[a-z0-9]+$/.test(m.p||''))try{const r=await fetch(url('perfiles/'+m.p));if(r.ok)p=await r.json()}catch(e){}
+if(!p)return show('<p>Este jugador aún no tiene perfil disponible.</p>');
+const team=Object.values(p.team||{}).filter(i=>Number.isInteger(i)&&ART[i]).slice(0,3),e=E[p.rival];
+show(`<p><b>Último equipo usado</b></p><div class="row">${team.map(i=>`<div>${pic(i)}<br>${T[i][0]}</div>`).join('')||'Ninguno todavía'}</div><p><b>Rival más fuerte peleado</b></p>${e?`<div>${pic(e[0])}<br>${T[e[0]][0]} · Nivel ${Math.floor(p.rival/5)+1}</div>`:'<p>Ninguno todavía</p>'}`)}
 const pages={
 foro:foroPage,
 col:()=>{const all=T.map((t,i)=>i),n=all.filter(i=>i in S.inv).length;return`<h2>Colección ${n}/${all.length}</h2><div class="dex">${all.map(i=>i in S.inv?`<div class="card">${pic(i)}<b>${T[i][0]}</b><em class="r${tier(i)}">${RAR[tier(i)]}</em></div>`:'<div class="card no"><span class="q">?</span><b>???</b></div>').join('')}</div>`},
@@ -655,7 +676,7 @@ const nm={keys:'verde',swamp:'pantano',rune:'rúnica',rock:'rocosa',spirit:'esp�
 return`<div class="temple">${win}<h2>Iglesia de las almas</h2><div class="soul">✦ ${S.spirit}<small>monedas espirituales</small></div></div><h2>Altar de cambios</h2>`+ex.map(([to,from,n,a])=>`<div class="trade"><span style="--c:${col(from)}">${n} ${nm[from]}</span><i>➜</i><span style="--c:${col(to)}">1 ${nm[to]}</span>${btn(a,'Cambiar',S[from]<n)}</div>`).join('')+`<h2>Ofrendas</h2><div class="offer">`+Object.keys(S.inv).map(Number).filter(id=>S.inv[id]>0&&id<47).map(id=>`<div class="niche">${pic(id)}<b>${T[id][0]} ×${S.inv[id]}</b><small>${RAR[tier(id)]} · Nivel ${zone(id)}</small><em class="r${tier(id)}">+${VAL(id)} ✦</em>${btn('sell:'+id,sell===id?'¿Seguro?':'Ofrendar 1',total<2)}${btn('all:'+id,sell===-id-100?'¿Seguro?':`Todos ×${S.inv[id]}`,total<2)}</div>`).join('')+'</div>'},
 mis:()=>{const l=missions();return trophies()+`<h2>Misiones</h2><p>Nuevas misiones en ${60-new Date().getMinutes()} min</p>`+l.map((q,i)=>`<div class="card"><b>${GOALS[q.t][0]}: ${q.p}/${goal(q.t)}</b><br>Premio: ${q.r} llave(s) ${KN[Math.min(3,Math.floor(S.done/5))]}<br>${!q.done&&q.p>=goal(q.t)?'<span class="bang">!</span>':''}${btn('claim:'+i,q.done?'Cobrada':'Cobrar',q.done||q.p<goal(q.t))}</div>`).join('')},
 gacha:()=>{const k=gi,m=M[k],ws=weights(m),tot=ws.reduce((t,x)=>t+x[1],0),luck=m.key?S.pity[m.key]:0;return`<p>${got.length?'':'Cambia de máquina con las flechas'}</p><div class="row pop">${got.map(id=>`<div>${pic(id)}<br><b>¡${T[id][0]}!</b></div>`).join('')}</div><div class="card k-${m.key||'coin'}"><div class="row" style="align-items:center">${btn('g:-1','◀',busy)}<div><b>${m.n}</b><div class="gm" id="g${k}">${machine(m.c,m.key)}</div></div>${btn('g:1','▶',busy)}</div><p>${M.map((_,j)=>j===k?'●':'○').join(' ')}</p>${btn('p'+k,k===0&&S.free?'Tirada gratis':m.key?`Tirar (1 llave ${['verde','de pantano','rúnica','rocosa'][KT.indexOf(m.key)]})`:`Tirar (${m.cost} monedas)`,busy||!can(k))}${m.key?`<p>Barra de suerte ${luck}/${LUCK[m.key]}${luck>=LUCK[m.key]?' · ¡LLENA! Más posibilidad de raros':''}</p><div class="bar"><i style="width:${luck/LUCK[m.key]*100}%;background:#e8b23a"></i></div>`:''}${S.tro.x3?btn('tri:'+k,'Tirar x3',busy||(m.key?S[m.key]<3:S.coins<m.cost*3)):''}${m.key?'<br>'+btn('buy:'+m.key,`Comprar 1 llave (${PRICE[m.key]} monedas)`,busy||S.coins<PRICE[m.key]):''}${S.inf?'<p><b>Modo creador: elige qué te toca</b></p>'+ws.map(([id])=>btn('pick:'+id,T[id][0],busy)).join(''):''}<br><small>${ws.map(([id,w])=>`${T[id][0]} ${Math.round(w/tot*100)}%`).join(' · ')}</small></div>`},
-team:()=>`<div class="card"><b>Orden de batalla ${S.team.length}/3</b>${S.team.map((id,i)=>`<div class="slot"><b>${i+1}º</b>${pic(id)}<span>${T[id][0]}</span>${btn('mv:'+i+':-1','▲',i===0)}${btn('mv:'+i+':1','▼',i===S.team.length-1)}</div>`).join('')}</div>`+(Object.keys(S.inv).filter(k=>S.inv[k]>0).map(Number).map(id=>{const s=stats(id),p=T[id],n=inTeam(id);return`<div class="card">${pic(id)}<br><em class="r${tier(id)}">${RAR[tier(id)]}</em><br><b>${p[0]}</b> ×${S.inv[id]} · nv.${lv(id)}<br>${s.hp} vida, ${s.atk} ataque<br><small>${p[3]}: ${p[4]}</small><br>${btn('add:'+id,'Añadir',S.team.length>=3||n>=S.inv[id])}${btn('rem:'+id,'Quitar ('+n+')',!n)}${btn('up:'+id,lv(id)>=10?'Nivel máximo':'Mejorar '+20*lv(id),lv(id)>=10||S.coins<20*lv(id))}</div>`}).join('')||'<p>Haz tu primera tirada.</p>'),
+team:()=>`<div class="card">${btn('ord',(ordOpen?'▲':'▼')+' Orden de batalla '+S.team.length+'/3')}${ordOpen?S.team.map((id,i)=>`<div class="slot"><b>${i+1}º</b>${pic(id)}<span>${T[id][0]}</span>${btn('mv:'+i+':-1','▲',i===0)}${btn('mv:'+i+':1','▼',i===S.team.length-1)}</div>`).join(''):''}</div>`+(Object.keys(S.inv).filter(k=>S.inv[k]>0).map(Number).map(id=>{const s=stats(id),p=T[id],n=inTeam(id);return`<div class="card">${pic(id)}<br><em class="r${tier(id)}">${RAR[tier(id)]}</em><br><b>${p[0]}</b> ×${S.inv[id]} · nv.${lv(id)}<br>${s.hp} vida, ${s.atk} ataque<br><small>${p[3]}: ${p[4]}</small><br>${btn('add:'+id,'Añadir',S.team.length>=3||n>=S.inv[id])}${btn('rem:'+id,'Quitar ('+n+')',!n)}${btn('up:'+id,lv(id)>=10?'Nivel máximo':'Mejorar '+20*lv(id),lv(id)>=10||S.coins<20*lv(id))}</div>`}).join('')||'<p>Haz tu primera tirada.</p>'),
 altar:()=>sec&&S.tro.secret?secretBox():(S.tro.secret?btn('secv','🖤 Combinaciones secretas'):'')+`<div class="altar"><h2>Altar de sangre</h2>${star}<p>Junta 3 iguales e invoca su evolución.</p></div>`+Object.keys(EVOS).map(Number).filter(id=>id!==54||54 in S.inv).map(id=>`<div class="card mini">${pic(id)} → ${EVOS[id].map(x=>x in S.inv?pic(x):'<b class="q">?</b>').join('')}<br><b>${EVOS[id].map(x=>x in S.inv?T[x][0]:'???').join(' o ')}</b><br>${T[id][0]} ${S.inv[id]||0}/3 ${btn('ev:'+id,'Invocar',busy||(S.inv[id]||0)<3)}</div>`).join(''),
 fight:()=>{const need=lvl*5;return`<div class="row">${btn('l:'+(lvl-1),'◀',!lvl)}<div class="card"><b>Nivel ${lvl+1}</b><br>${ZN[lvl]}</div>${btn('l:'+(lvl+1),'▶',lvl>2)}</div>`+(S.done<need?`<p>Vence al jefe del nivel ${lvl} para abrirlo.</p>`:'')+E.slice(need,need+5).map((e,n)=>{const i=need+n;return`<div class="card"><div class="foe">${i>S.done?'':pic(e[0])}</div><b>${n===4?'Jefe: ':''}${T[e[0]][0]}</b><br><small>${e[1]} vida, ${e[2]} ataque, ${e[3]} monedas<br>Llaves: ${e[7]}<br>${e[5]}: ${e[6]}</small><br>${btn('go:'+i,i>S.done?'Bloqueado':'Luchar',i>S.done||!S.team.length)}</div>`}).join('')}};
 const star=`<svg viewBox="0 0 100 100">${l('M50 50m-46 0a46 46 0 1 0 92 0a46 46 0 1 0-92 0','#b8001f',2)+l('M50 96L23 13 94 64H6L77 13Z','#ff1f3d',2.5)}</svg>`;
@@ -687,7 +708,7 @@ $('#help').onclick=()=>{const x=document.createElement('div');x.className='shout
 function render(){if(!S.tro.x2)S.fast=false;if(S.inf)MONEY.forEach(k=>S[k]=999999);
 if(screen==='start'){v.innerHTML=`<h1>Gacha de bestias</h1><div>${[0,1,2].map(pic).join('')}</div><p>${btn('play','Jugar')}<br>${btn('opts','Ajustes')}</p>${opts?settings():''}`;return}
 if(screen==='fight')return fightView();
-v.innerHTML=`<p>${btn('home','Inicio')}${btn('opts','Ajustes')}<span class="hud">${[['#ffc83d',S.coins,'Monedas',0],['#3ddc66',S.keys,'Llaves verdes',1],['#a7a52c',S.swamp,'Pantano',1],['#a855f7',S.rune,'Rúnicas',1],['#b08968',S.rock,'Rocosas',1],['#c4b5fd',S.spirit,'Espíritu',0]].map(([c,n,t,k])=>`<span style="--c:${c}"><svg class="ic" viewBox="0 0 32 32">${k?l('M14 16H29M23 16v7M28 16v6',c,5)+`<circle cx="9" cy="16" r="6" fill="none" stroke="${c}" stroke-width="5"/>`:`<circle cx="16" cy="16" r="13" fill="${c}" stroke="#a86500" stroke-width="3"/><path d="M16 8l2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z" fill="#fff3b0"/>`}</svg><b>${S.inf&&t!=='Espíritu'?'∞':n}</b><small>${t}</small></span>`).join('')}</span></p>${opts?settings():''}<div class="nav">${[['gacha','Gachas'],['team','Mascotas'],['altar','Altar'],['fight','Combate'],['mis','Misiones'],['church','Iglesia'],['col','Colección'],['foro','Foro']].map(t=>btn('tab:'+t[0],t[1]+(t[0]==='mis'&&pending()?'<span class="bang">!</span>':''),busy,tab===t[0]?'on':'')).join('')}</div>${pages[tab]()}`;
+v.innerHTML=`<p>${btn('home','Inicio')}${btn('opts','Ajustes')}<br>${btn('tab:col','📖 Colección',busy,tab==='col'?'side on':'side')}${btn('tab:foro','💬 Foro',busy,tab==='foro'?'side on':'side')}<span class="hud">${[['#ffc83d',S.coins,'Monedas',0],['#3ddc66',S.keys,'Llaves verdes',1],['#a7a52c',S.swamp,'Pantano',1],['#a855f7',S.rune,'Rúnicas',1],['#b08968',S.rock,'Rocosas',1],['#c4b5fd',S.spirit,'Espíritu',0]].map(([c,n,t,k])=>`<span style="--c:${c}"><svg class="ic" viewBox="0 0 32 32">${k?l('M14 16H29M23 16v7M28 16v6',c,5)+`<circle cx="9" cy="16" r="6" fill="none" stroke="${c}" stroke-width="5"/>`:`<circle cx="16" cy="16" r="13" fill="${c}" stroke="#a86500" stroke-width="3"/><path d="M16 8l2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7Z" fill="#fff3b0"/>`}</svg><b>${S.inf&&t!=='Espíritu'?'∞':n}</b><small>${t}</small></span>`).join('')}</span></p>${opts?settings():''}${navBar()}${pages[tab]()}`;
 }
 function fightView(){
 const p=B.team[B.cur],e=E[B.i],a=T[p.id];
@@ -850,9 +871,13 @@ save();render();beep(660,.2);setTimeout(()=>beep(880,.2),200);setTimeout(()=>bee
 return shout(art,'🏆 ¡Trofeo conseguido!',txt,'trophy')}
 if(c==='mv'){const i=id,j=i+Number(a.split(':')[2]);if(S.team[j]!==undefined)[S.team[i],S.team[j]]=[S.team[j],S.team[i]];save();return render()}
 if(c==='av'){const f=$('#fname').value;av=id;render();$('#fname').value=f;return}
-if(a==='claimname'){const n=$('#fname').value.trim();if(n.length<2){fmsg='El nombre necesita al menos 2 letras.';render();return}S.foro={n:n.slice(0,16),a:av};av=null;fmsg='';save();render();return loadFeed()}
+if(a==='claimname'){const n=$('#fname').value.trim();if(n.length<2){fmsg='El nombre necesita al menos 2 letras.';render();return}S.foro={n:n.slice(0,16),a:av,id:S.foro&&S.foro.id};av=null;fmsg='';save();syncProfile();render();return loadFeed()}
 if(a==='editme'){S.foro.edit=true;return render()}
 if(a==='post')return post();
+if(a==='ord'){ordOpen=!ordOpen;return render()}
+if(c==='prof')return profile(x);
+if(c==='reply'){const m=msgs[x];if(m){reply={n:String(m.n).slice(0,16),t:String(m.t).slice(0,80)};render();$('#ftext').focus()}return}
+if(a==='noreply'){reply=null;return render()}
 if(c==='claim'){const q=missions()[id];if(!q.done&&q.p>=goal(q.t)){q.done=true;S[KT[Math.min(3,Math.floor(S.done/5))]]+=q.r;beep(990,.3)}save();return render()}
 if(c==='g'){gi=(gi+id+M.length)%M.length;got=[];return render()}
 if(c==='l'){lvl=id;return render()}
@@ -874,12 +899,13 @@ else if(c==='up'&&lv(id)<10&&S.coins>=20*lv(id)){S.coins-=20*lv(id);S.lv[id]=lv(
 else if(c==='go'){B={i:id,team:S.team.map(m=>{const s=stats(m);return{id:m,hp:s.hp,max:s.hp,atk:s.atk,cd:0}}),cur:0,ehp:E[id][1],n:0,eatk:1,vuln:1,poison:0,shield:0,block:E[id][4]==='howl'&&S.team.length>1?S.team.length-1:-1,log:'¡Empieza el combate!'};screen='fight';opts=false}
 save();render();if(c==='go'||c==='tab')scrollTo(0,0);
 if(c==='tab'&&x==='altar')unlockSecret();
-if(c==='tab'&&x==='foro')loadFeed();
+if(c==='tab'&&x==='foro'){syncProfile();loadFeed()}
+if(c==='go'){S.last=S.team.slice();const t=Number.isInteger(S.top)?S.top:S.done-1;if(!(E[t]&&E[t][1]>E[id][1]))S.top=id;save();syncProfile()}
 if(c==='go'&&B.block>=0){const b=B;b.busy=true;fightView();beep(220,1.4);shout(E[b.i][0],'¡AUUUUU!',`AULLIDO: el lobo calla a uno de tus animales y NO podrá atacar. Cada 4 o 5 ataques calla a otro. Ahora: ${T[b.team[b.block].id][0]}.`,'howl',4000).then(()=>{b.busy=false;if(B===b)fightView()})}
 });
 render();
 // actualizaciones: SUBE VER en 1 cada vez que cambies el juego
-const VER=3,SITE='https://alexsantaboix-a11y.github.io/Gacha/';
+const VER=5,SITE='https://alexsantaboix-a11y.github.io/Gacha/';
 if(globalThis.window&&globalThis.location){
 if(WEB){
  if(window.parent!==window)window.parent.postMessage({gachaVer:VER},'*');
