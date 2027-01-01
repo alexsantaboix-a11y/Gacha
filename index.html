@@ -827,9 +827,10 @@ const can=k=>{const m=M[k];return k===0&&S.free||(m.key?S[m.key]>0:S.coins>=m.co
 const DECO={keys:l('M50 4Q30-8 34 10Q46 14 50 4Q58-10 68 2Q64 16 50 4','#14532d',2,'#4ade80'),swamp:l('M8 124V70M16 124V88M92 124V76M84 124V94','#4d7c0f',4)+o(8,66,4,9,'#7c4a1e')+o(92,72,4,9,'#7c4a1e')+o(50,3,20,6,'#4d7c0f')+o(52,0,6,4,'#f9a8d4'),rune:l('M50-6L62 8 50 22 38 8Z','#e9d5ff',2,'#a855f7')+l('M24 92v18l8-9-8-4M76 92l-6 9 6 9M70 101h12M44 84l6-6 6 6','#e9d5ff',2.5),rock:l('M20 14L34-4 46 8 60-6 80 14Z','#44403c',2,'#a8a29e')+l('M18 86l14 10-6 12M82 90l-12 8 8 16M44 122l6-10','#3f2d20',2.5)};
 DECO.wild=l('M50 2Q30-14 8 2Q26 14 50 2Q70-14 92 2Q74 14 50 2','#14532d',2,'#22c55e')+l('M10 34Q0 64 14 96M90 34Q100 64 86 96','#15803d',3.5)+[[6,52],[9,76],[94,48],[91,80],[14,96],[86,96]].map(([x,y])=>o(x,y,7,4,'#4ade80')).join('')+l('M20 82l9 9M80 82l-9 9M19 100l11 6M81 100l-11 6M44 80l3 8M56 80l-3 8','#1c0a02',4)+o(50,108,7,6,'#1c0a02')+[[40,100],[46,96],[54,96],[60,100]].map(([x,y])=>o(x,y,2.6,3,'#1c0a02')).join('')+o(16,122,13,6,'#166534')+o(84,122,13,6,'#166534');
 const machine=(c,k)=>`<svg viewBox="0 -10 100 140">${o(50,42,40,40,'#cfe9ff55')+[[30,58],[50,64],[70,58],[40,42],[62,42]].map((p,i)=>o(p[0],p[1],11,11,i%2?'#fff':c)).join('')+l('M18 78H82L88 124H12Z',c,4,c)+o(50,95,11,11,'#eee')+l('M42 95h16','#333')+l('M38 112h24v10H38Z','#222',3,'#222')+(DECO[k]||'')}</svg>`;
-const KEY='ruletaBestias',fresh=()=>({hfix:1,tro:{},sin:{},coins:0,keys:0,swamp:0,rune:0,rock:0,wild:0,spirit:0,pity:{keys:0,swamp:0,rune:0,rock:0,wild:0},inv:{},lv:{},team:[],done:0,free:1,snd:true,fast:false});
+const KEY='ruletaBestias',fresh=()=>({hfix:1,noShark:1,tro:{},sin:{},coins:0,keys:0,swamp:0,rune:0,rock:0,wild:0,spirit:0,pity:{keys:0,swamp:0,rune:0,rock:0,wild:0},inv:{},lv:{},team:[],done:0,free:1,snd:true,fast:false});
 let S=fresh();
 function load(d){const s=Object.assign(fresh(),d);s.pity={...fresh().pity,...d.pity};
+if(!d.noShark){for(const k of [77,82,177,182]){delete s.inv[k];delete s.lv[k]}s.team=(s.team||[]).filter(x=>![77,82,177,182].includes(x));s.pity.deep=0;if(!s.team.length){const k=Object.keys(s.inv).find(k=>s.inv[k]>0);if(k!==undefined)s.team=[+k]}s.noShark=1}
 // cambia el Henry Supreme de la versión anterior por un Henry normal
 if(!d.hfix&&d.tro&&d.tro.henry){delete s.inv[55];s.inv[54]=1;let seen=false;s.team=s.team.map(x=>x===55?54:x).filter(x=>x!==54||!seen&&(seen=true))}if(d.own){for(const k in d.own){s.inv[k]=1;s.lv[k]=d.own[k]}s.team=Object.keys(s.inv).map(Number).slice(0,3);delete s.own;delete s.sel}if(!Object.keys(s.inv).length)s.free=1;return s}
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d)S=load(d)}catch(e){}
@@ -1204,6 +1205,8 @@ catch(e){show('<p>No se pudo crear el código. Revisa la conexión y las reglas.
 $('#invite').onclick=inviteBox;
 // ── NOVEDADES: en cada actualización añade una entrada ARRIBA (1.2, 1.3… o el siguiente número si es grande)
 const CHANGES=[
+['2.11',['🔑 Nuevos precios de llaves por monedas de espíritu: cada una cuesta como 8 de la anterior.']],
+['2.10',['🌊 Nuevos diseños de gaviota, calamar, foca, pelícano, kraken, orca y tiburón sierra.','⚖ Pingüino emperador y oso polar rebajados.','🦈 Se han retirado los tiburones y tiburones sierra conseguidos con la probabilidad mal.','🔑 Comprar o cambiar todas las llaves a la vez, y más cambios por monedas de espíritu.','🛒 Tienda de animales exclusivos en Trofeos. Henry deja de reclamarse cada 100 tiradas.']],
 ['2.9',['🦈 La barra de suerte abisal ya se vacía y el Tiburón es mucho más raro.','🌊 12 diseños nuevos y 12 habilidades propias para el Nivel 6.','🏆 Arreglados los trofeos de nivel 5 y 6: dan monedas.','🦛 Puedes reclamar un Henry por cada 100 tiradas.','⚖ Nivel 6 reequilibrado.']],
 ['2.8',['🎨 Diseños nuevos para los animales del océano, gacha abisal renovada y contador más pequeño.','🌊 Nivel 6, Océano profundo: gacha profunda, 12 animales nuevos, 2 combinaciones secretas y 2 trofeos.']],
 ['2.7',['🎨 Nuevos colores para muchos variocolor.','✨ Las combinaciones secretas ya pueden salir variocolor.','🔀 Nuevo menú para elegir qué variocolor usar al combinar.','🐾 La Hiena tiene nuevo diseño.']],
@@ -1401,6 +1404,61 @@ ART[82]=F('M16 62L-12 24 10 48 0 58-10 92 20 70Z','#334155')+F('M8 62Q24 34 56 3
 ART[83]=F('M22 106Q50 96 78 106L72 112H28Z','#cfeefe')+F('M28 100Q10 60 30 28Q36 4 58 6Q78 8 78 28Q92 60 74 100Q52 110 28 100Z','#111827')+F('M42 38Q62 30 70 44Q86 68 70 98Q56 106 42 98Q30 66 42 38Z','#f8fafc')+F('M52 30Q70 26 72 42Q60 52 46 44Q54 40 52 30Z','#fbbf24')+F('M30 46Q4 66 10 90Q24 78 34 60ZM78 46Q102 60 100 84Q86 74 76 62Z','#1f2937')+F('M72 20L104 30 76 32Z','#1f2937')+l('M76 28l22 2','#fb923c',3)+N(64,19,4)+L('M40 102l-6 6M64 102l8 6','#f59e0b',5)+F('M38 8l2-14 9 9 7-13 7 13 9-9 0 15Z','#ffd23f');
 // oso polar
 ART[84]=L('M24 76L20 102H32M70 78L72 102H84','#cbd5e1',13)+F('M4 70Q4 40 32 38Q50 24 68 38L82 40 84 76Q62 92 40 86Q10 90 4 70Z','#eef4fa')+l('M20 52l6 8M34 44l4 9M48 42l3 9M22 72l7 5M42 74l5 7M60 70l3 8','#b8c9dc',2.5)+L('M18 80L14 102H27M62 76L62 102H75','#eef4fa',14)+W('M29 98l9 4-9 3ZM77 98l9 4-9 3Z')+C(70,30,8,9,'#eef4fa')+C(94,28,7,8,'#eef4fa')+C(70,31,3.5,4,'#94a3b8')+C(94,29,3,4,'#94a3b8')+F('M64 46Q62 28 82 28Q98 30 100 44L116 50Q118 62 104 66L112 76Q96 86 82 74Q66 68 64 46Z','#f8fbff')+F('M92 62L112 62 108 74 94 72Z','#3a0a12')+W('M95 62l3 8 3-8 3 6 3-6 3 7 2-7Z')+C(115,51,4.5,4,K)+F('M80 43L94 47Q88 53 82 49Z','#38d6ff')+C(88,47,1.5,2.5,K)+l('M76 38l21 8',K,3.5)+l('M2 24h12M8 18v12M100 6h12M106 0v12','#7dd3fc',2.5);}
+// ── rediseños del océano ──
+{const G=(a,b,id)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const suck=pts=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#ffe4ef" stroke="${K}" stroke-width=".8"/>`).join('');
+const sea=(y,c='#1596c4')=>F(`M-12 ${y}q11-9 22 0t22 0 22 0 22 0 22 0 22 0V112H-12Z`,c)+l(`M-6 ${y+8}q10-6 20 0M44 ${y+10}q10-6 20 0M88 ${y+7}q8-5 16 0`,'#d8f6ff',2);
+const spray=pts=>pts.map(([x,y,r])=>C(x,y,r,r*1.2,'#c8f1ff')).join('');
+// gaviota: en vuelo con un pez en el pico
+ART[73]=F('M46 54Q34 24 2 2L6 14-6 14 6 26-2 30 14 38 10 46 38 58Z','#aab6c4')+F('M2 2L6 14-6 14 4 22 16 16Z','#1f2937')+F('M58 50Q62 16 96-8L94 6 108 2 98 18 108 20 90 32 92 40 72 54Z','#c4ced9')+F('M96-8L94 6 108 2 100 14 86 6Z','#1f2937')+l('M40 50Q26 30 10 14M66 44Q76 22 92 8','#6b7787',2)
++F('M22 70L-6 62 4 74-8 82 26 80Z','#f8fafc')+F('M18 72Q34 50 66 54Q74 38 90 40Q104 44 100 58Q90 66 82 66Q66 86 40 84Q24 82 18 72Z','#fdfefe')+F('M30 76Q52 86 74 72Q62 88 40 84Z','#d9e2ec')
++F('M96 48L116 52Q118 58 112 60L108 56 95 57Z','#f7b500')+C(109,55,2,1.6,'#e0252f')+F('M104 58Q118 56 120 68L116 66 114 74 110 66Q102 68 104 58Z','#5fb7d4')+C(108,62,1.2,1.2,K)
++F('M86 46L97 48Q93 53 88 50Z','#ffd23f')+`<circle cx="92" cy="49" r="1.6" fill="${K}"/>`+l('M83 43l15 3',K,2.5)+L('M50 84L46 96M62 83L64 96','#f59e0b',3)+l('M46 96l-7 5M46 96l1 7M46 96l7 4M64 96l-6 6M64 96l3 7M64 96l8 3','#f59e0b',2.5)+sea(100);
+// calamar gigante
+ART[74]=L('M40 66C6 70 16 96-6 100','#b3261e',5)+L('M60 66C94 70 84 96 108 98','#b3261e',5)+F('M-6 100q-10-4-4-12q10 0 12 10Z','#e8503a')+F('M108 98q10-6 4-13q-10 1-12 11Z','#e8503a')
++[['M42 68C30 82 44 92 30 108','#c7362a'],['M48 70C44 86 56 96 46 112','#e8503a'],['M54 70C60 86 46 96 58 112','#c7362a'],['M60 68C72 82 58 94 74 108','#e8503a'],['M36 64C18 74 30 90 14 92','#e8503a'],['M64 64C82 74 72 90 90 86','#c7362a']].map(([d,c])=>L(d,c,6)).join('')+suck([[34,84],[34,100],[50,88],[50,104],[54,94],[66,92],[68,104],[24,80],[78,82],[4,96],[96,94]])
++F('M50-12Q76 6 70 34L66 58Q66 72 50 72Q34 72 34 58L30 34Q24 6 50-12Z','#d6432f')+F('M44-6Q14 4 12 28Q28 20 34 30ZM56-6Q86 4 88 28Q72 20 66 30Z','#ee6a4c')+l('M50-8V34','#8f1d14',2.5)+[[42,10],[58,16],[45,28],[57,34],[40,40],[61,6]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#ffb59f"/>`).join('')
++C(37,54,11,11,'#fff4c2')+C(63,54,11,11,'#fff4c2')+C(39,55,5.5,7,K)+C(61,55,5.5,7,K)+`<circle cx="41" cy="52" r="2" fill="#fff"/><circle cx="63" cy="52" r="2" fill="#fff"/>`+l('M25 43l22 7M75 43l-22 7','#6e1209',4);
+// foca leopardo sobre un témpano
+ART[75]=F('M-12 88L10 80 44 84 78 78 112 86 104 102 60 108 8 104Z','#dff5ff')+F('M-12 88L8 104 60 108 104 102 112 86 80 94 40 96Z','#9fd4ea')
++F('M18 72Q2 62-10 66Q-2 74-8 86Q8 82 20 82Z','#46566b')+F('M10 78Q26 56 50 52Q58 22 82 14Q106 10 112 30Q118 46 104 52L88 54Q88 78 66 86Q36 94 10 78Z','#5d6f86')+F('M22 82Q52 84 70 64Q78 52 92 52L88 54Q88 78 66 86Q42 92 22 82Z','#d3dde8')
++[[34,68,3.5],[46,62,2.5],[56,56,3],[62,44,2.2],[70,34,2.8],[44,74,2.2],[28,76,2],[64,66,2.5],[78,22,2]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="#2c3a4d"/>`).join('')
++F('M92 26Q104 24 116 32Q120 40 110 44L94 44Z','#c3cfdd')+C(115,31,3.5,3,K)+F('M92 44L112 44Q108 56 96 52Z','#4a0a14')+W('M95 44l2 7 3-6ZM106 44l1 6 3-6ZM100 53l2-4 2 4Z')+N(91,27,4.5)+l('M82 22l14 2','#1f2a3a',3)+l('M104 37l14 1M103 40l13 5M101 42l9 8','#eef6ff',1)
++F('M58 70Q52 92 30 96Q38 84 40 74Z','#46566b')+l('M34 93l4-5M39 92l3-6','#1f2a3a',1.5);
+// kraken: sale del mar y parte un barco
+ART[79]=`<circle cx="50" cy="46" r="60" fill="#4c1d95" opacity=".35"/>`
++L('M30 66C-2 62-14 34 2 16C10 8 20 14 14 22','#5b1a66',9)+L('M70 66C102 62 114 34 98 16C90 8 80 14 86 22','#5b1a66',9)
++F('M22 62Q8 20 34 2Q50-10 66 2Q92 20 78 62Q66 82 50 80Q34 82 22 62Z','#8b2591')+F('M34 2L22-12 42-4ZM50-5L50-16 58-4ZM66 2L78-12 58-4Z','#d9a441')+l('M34 12q16-10 32 0M30 24q8-8 16-6M70 24q-8-8-16-6','#b94bc0',3)+[[28,34],[72,34],[36,14],[64,14],[50,6]].map(([x,y])=>C(x,y,2.6,2.6,'#c45bd0')).join('')
++F('M27 34L47 45Q40 55 30 49ZM73 34L53 45Q60 55 70 49Z','#b8ff2a')+`<ellipse cx="39" cy="47" rx="1.6" ry="4.5" fill="${K}"/><ellipse cx="61" cy="47" rx="1.6" ry="4.5" fill="${K}"/>`+l('M22 27L48 44M78 27L52 44',K,5)
++F('M40 60Q50 54 60 60L55 70 50 76 45 70Z','#e0a126')+l('M44 64h12',K,2)
++F('M30 84L70 78 66 94 38 96Z','#7a4a22')+L('M50 80L46 52','#5a3416',3)+F('M46 54L62 64 49 70Z','#efe6cf')
++L('M36 72C12 76 22 98 44 92C56 86 66 78 62 90','#a83aa8',8)+L('M64 72C90 78 86 100 66 96','#a83aa8',8)+suck([[22,82],[28,92],[38,93],[52,87],[78,82],[82,92],[3,30],[97,30],[8,45],[92,45]])+sea(98,'#0f5f8f')+spray([[14,90,2.5],[86,88,2],[72,100,2]]);
+// orca: saltando en diagonal
+ART[81]=spray([[6,92,3],[20,102,2.5],[38,94,2],[4,78,2],[52,104,2.5]])
++F('M16 76Q4 72-12 80Q2 86 2 92Q-2 102 2 110Q14 98 26 90Z','#0a0f1c')
++F('M12 80Q20 38 58 20Q92 2 110 14Q122 24 114 34L98 40Q90 70 56 82Q34 92 20 88Z','#111a2e')+l('M26 62Q40 34 72 20','#3b4d70',3)
++F('M44 32Q30 14 28-8Q54 2 66 20Z','#0a0f1c')+F('M22 86Q46 66 70 58Q92 50 114 32Q112 40 98 42Q90 70 56 82Q34 92 20 88Z','#f7fbff')+F('M40 78Q56 66 66 68Q52 82 36 86Z','#d5e2f0')
++F('M84 22Q92 12 104 18Q96 28 84 22Z','#f7fbff')+F('M36 52Q48 38 60 40Q54 54 36 52Z','#8fa0bd')
++F('M88 42L116 30Q116 46 94 52Z','#5a0a18')+W('M92 41l3 7 2-9 4 6 2-8 4 5 2-7 3 4 2-6ZM96 51l1-5 4 4 2-6 4 3 2-6 3 3Z')
++N(94,30,3.2)+F('M62 70Q70 94 52 106Q46 88 48 76Z','#0a0f1c')+sea(104);
+// pelícano con el buche lleno
+ART[78]=F('M44 60Q30 24-6 10L4 22-10 26 6 34-4 44 14 46 10 56 40 68Z','#7d6a52')+l('M38 56Q22 34 2 20M36 62Q24 50 6 42','#c9b391',2.5)
++F('M18 72L-10 70 2 80-8 90 24 84Z','#8c7a60')+F('M12 74Q24 50 54 54Q60 44 56 30Q54 8 76 6Q94 8 90 24Q88 30 78 32Q72 40 78 52Q86 72 66 86Q40 98 20 86Z','#efe6d6')+F('M22 66Q42 50 68 66Q58 82 14 78Z','#a8916e')+l('M28 70h28M34 76h18','#6e5a40',2.5)
++F('M64 6Q54-10 74-6Q86-4 82 8Z','#ffd95e')+F('M58 20Q54 40 66 52Q62 36 66 22Z','#6e3b22')
++F('M84 18L120 50Q122 58 114 58L112 52 80 28Z','#f08c12')+F('M80 28L112 52Q112 82 90 82Q70 78 70 54Q70 40 80 28Z','#ffb52e')+l('M82 40q4 22 14 34M92 46q4 14 10 20','#d9760a',1.8)+F('M88 62q10-8 20 0l6-5v12l-6-5q-10 8-20-2Z','#5fc6e0')+C(93,62,1.4,1.4,K)
++L('M117 52q6 6-1 9','#d62f1f',2)+C(78,18,6,6,'#ffd23f')+`<circle cx="80" cy="18" r="2.8" fill="${K}"/>`+l('M70 10l16 5',K,3)
++L('M42 90L40 100M60 88L64 100','#ee7b12',5)+F('M30 106q10-10 22 0ZM54 106q10-10 22 0Z','#ee7b12')+sea(104);
+// gran tiburón sierra
+ART[82]=`<circle cx="52" cy="50" r="58" fill="#0ea5e9" opacity=".2"/>`
++F('M16 56L-12 16Q6 28 16 44ZM14 60L-6 92Q12 82 22 68Z','#28405c')
++F('M10 58Q26 32 54 34Q76 36 88 48L86 64Q66 82 40 78Q20 74 10 58Z','#3f5f85')+F('M22 68Q50 72 86 58L86 64Q66 82 40 78Z','#dce8f2')
++F('M34 38Q34 14 26 0Q54 10 62 36ZM62 38Q66 24 74 20L78 44Z','#28405c')+F('M48 70Q40 94 20 102Q30 82 34 72ZM68 72Q68 88 58 96Q58 82 58 74Z','#28405c')
++F('M80 44L122 38Q128 44 122 50L84 58Z','#c9b48c')+W('M86 43l3-9 4 8 3-9 4 8 3-9 4 8 3-9 4 8 3-8 4 7ZM88 57l3 9 4-10 3 9 4-10 3 9 4-10 3 9 4-10 3 8 4-9Z')+l('M84 50L122 44','#8a744c',2)
++F('M64 62Q78 58 88 60Q82 78 66 72Z','#4a0512')+W('M67 62l3 7 3-7 3 6 3-7 3 5 3-5ZM69 72l2-5 3 5 3-5 2 3Z')
++F('M70 45L82 50Q77 56 72 52Z','#ff2a1a')+`<circle cx="76" cy="51" r="1.4" fill="${K}"/>`+l('M66 41l19 8',K,4.5)+l('M52 48q-5 10 0 20M45 47q-5 11 0 22M38 48q-4 10 0 19',K,2.5)+l('M24 50l10 8M28 46l6 12','#a9c4e0',2)+spray([[102,76,2],[112,68,3],[8,30,2]]);}
+// pingüino y oso polar, menos exagerados
+T[83][1]=8000;T[83][2]=1050;T[83][4]='El equipo no recibe daño en el próximo ataque';
+T[84][1]=11000;T[84][2]=1450;T[84][4]='Golpe x2 y el rival pierde algo de ataque';
 for(let i=0;i<NSP;i++)if(canShiny(i)){const t=T[i].slice();t[0]+=' ✨';t[1]=Math.round(t[1]*1.25);t[2]=Math.round(t[2]*1.25);T[100+i]=t;ART[100+i]=recolor(ART[i],i)}
 function register(id){if(id>=100)S.inv[id-100]=S.inv[id-100]||0}
 const shinyRoll=id=>canShiny(id)&&!COMBO_ONLY.includes(id)&&Math.random()<SHINY?id+100:id;
@@ -1436,6 +1494,13 @@ let colS=false;
 function colPage(){const all=Array.from({length:NSP},(_,i)=>i).filter(i=>!colS||canShiny(i)).map(i=>colS?100+i:i),n=all.filter(i=>i in S.inv).length;
 return`<div class="row ftabs">${btn('col:n','Normal',false,colS?'':'on')}${btn('col:s','✨ Variocolor',false,colS?'on':'')}</div><h2>${colS?'Variocolores':'Colección'} ${n}/${all.length}</h2><div class="dex">${all.map(i=>i in S.inv?`<div class="card${colS?' sh':''}">${pic(i)}<b>${T[i][0]}</b><em class="r${tier(i)}">${RAR[tier(i)]}</em></div>`:'<div class="card no"><span class="q">?</span><b>???</b></div>').join('')}</div>`}
 function unlockAll(shiny){for(let i=0;i<NSP;i++){if(!shiny)S.inv[i]=S.inv[i]||1;else if(canShiny(i)){S.inv[100+i]=S.inv[100+i]||1;register(100+i)}}}
+const XCH={keys:['keys','spirit',8],swamp:['swamp','spirit',64],rune:['rune','spirit',512],rock:['rock','spirit',4096],wild:['wild','spirit',32768],deep:['deep','spirit',262144],
+ten:['swamp','keys',10],sr:['rune','swamp',10],rr:['rock','rune',10],wr:['wild','rock',10],dw:['deep','wild',10]};
+function trade(id,all){const x=XCH[id];if(!x)return;const[to,from,n]=x,t=all?Math.floor(S[from]/n):+(S[from]>=n);if(t<1)return;S[from]-=t*n;S[to]+=t;beep(880,.3);save()}
+// ── TIENDA DE EXCLUSIVOS ──
+const SHOP={71:5000,47:15000,72:40000,50:50000,48:60000,54:70000,49:80000,55:250000,51:300000,52:300000};
+let openS=false;
+const shop=()=>btn('shop',(openS?'▲':'▼')+' 🛒 Animales exclusivos',false,'drop')+(openS?`<p>Puedes volver a comprar los que ya hayas desbloqueado.</p><div class="dex">${Object.entries(SHOP).map(([k,c])=>{const i=+k;return i in S.inv?`<div class="card">${pic(i)}<b>${T[i][0]} ×${S.inv[i]}</b>${btn('xbuy:'+i,c+' monedas',S.coins<c)}</div>`:'<div class="card no"><span class="q">?</span><b>Bloqueado</b></div>'}).join('')}</div>`:'');
 const pages={
 torneo:()=>`<div id="tq">${tInner()}</div>${btn('tab:fight','◀ Volver a Combate')}`,
 pvp:pvpPage,
@@ -1443,11 +1508,11 @@ foro:foroPage,
 col:colPage,
 church:()=>{const total=Object.values(S.inv).reduce((a,b)=>a+b,0),flame=x=>`<g class="flame">${o(x,66,3,6,'#ffb300')+o(x,68,1.5,3,'#fff3b0')}</g>`+l(`M${x} 74v20`,'#f4ecd8',7);
 const win=`<svg class="nave" viewBox="0 0 200 110">${l('M60 104V46Q60 10 100 4Q140 10 140 46V104Z','#d6b25e',5,'#1b1030')}${['#ef4444','#3b82f6','#22c55e','#f59e0b','#a855f7','#06b6d4'].map((c,i)=>`<path d="M100 48L${[66,66,100,134,134,100][i]} ${[96,40,12,40,96,100][i]} L${[66,100,134,134,100,66][i]} ${[40,12,40,96,100,96][i]}Z" fill="${c}" stroke="#1b1030" stroke-width="3"/>`).join('')}${l('M100 26v48M82 42h36','#fff8d6',7)+flame(18)+flame(38)+flame(162)+flame(182)}</svg>`;
-const ex=[['keys','spirit',8,'ex:keys'],['swamp','spirit',60,'ex:swamp'],['swamp','keys',10,'ex:ten'],['rune','swamp',10,'ex:sr'],['rock','rune',10,'ex:rr'],['wild','rock',10,'ex:wr'],['deep','wild',10,'ex:dw']];
+const ex=Object.entries(XCH).map(([id,[to,from,n]])=>[to,from,n,'ex:'+id]);
 const nm={keys:'verde',swamp:'pantano',rune:'rúnica',rock:'rocosa',wild:'salvaje',deep:'abisal',spirit:'espíritu'},col=k=>k==='spirit'?'#c4b5fd':KC[KT.indexOf(k)];
-return`<div class="temple">${win}<h2>Iglesia de las almas</h2><div class="soul">✦ ${S.spirit}<small>monedas espirituales</small></div></div><h2>Altar de cambios</h2>`+ex.map(([to,from,n,a])=>`<div class="trade"><span style="--c:${col(from)}">${n} ${nm[from]}</span><i>➜</i><span style="--c:${col(to)}">1 ${nm[to]}</span>${btn(a,'Cambiar',S[from]<n)}</div>`).join('')+`<h2>Ofrendas</h2><div class="offer">`+Object.keys(S.inv).map(Number).filter(id=>S.inv[id]>0&&(id%100<47||id%100>55&&id%100<66||id%100>72&&id%100<83)).map(id=>`<div class="niche">${pic(id)}<b>${T[id][0]} ×${S.inv[id]}</b><small>${RAR[tier(id)]} · Nivel ${zone(id)}</small><em class="r${tier(id)}">+${VAL(id)} ✦</em>${btn('sell:'+id,sell===id?'¿Seguro?':'Ofrendar 1',total<2)}${btn('all:'+id,sell===-id-100?'¿Seguro?':`Todos ×${S.inv[id]}`,total<2)}</div>`).join('')+'</div>'},
-mis:()=>{const l=missions(),bang='<span class="bang">!</span>';return btn('dt',(openT?'▲':'▼')+' 🏆 Trofeos'+(TROPHIES.some(t=>!t.quiet&&!t.got()&&t.ok())?bang:''),false,'drop')+(openT?trophies():'')+btn('dmis',(openM?'▲':'▼')+' 📜 Misiones'+(l.some(q=>!q.done&&q.p>=goal(q.t))?bang:''),false,'drop')+(openM?`<p>Nuevas misiones en ${60-new Date().getMinutes()} min</p>`+l.map((q,i)=>`<div class="card"><b>${GOALS[q.t][0]}: ${q.p}/${goal(q.t)}</b><br>Premio: ${q.r} llave(s) ${KN[Math.min(5,Math.floor(S.done/5))]}<br>${!q.done&&q.p>=goal(q.t)?'<span class="bang">!</span>':''}${btn('claim:'+i,q.done?'Cobrada':'Cobrar',q.done||q.p<goal(q.t))}</div>`).join(''):'')},
-gacha:()=>{const k=gi,m=M[k],ws=weights(m),tot=ws.reduce((t,x)=>t+x[1],0),luck=m.key?S.pity[m.key]:0;return`<p>${got.length?'':'Cambia de máquina con las flechas'}</p><div class="row pop">${got.map(id=>`<div>${pic(id)}<br><b>¡${T[id][0]}!</b></div>`).join('')}</div><div class="card k-${m.key||'coin'}"><div class="row" style="align-items:center">${btn('g:-1','◀',busy)}<div><b>${m.n}</b><div class="gm" id="g${k}">${machine(m.c,m.key)}</div></div>${btn('g:1','▶',busy)}</div><p>${M.map((_,j)=>j===k?'●':'○').join(' ')}</p>${btn('p'+k,k===0&&S.free?'Tirada gratis':m.key?`Tirar (1 llave ${['verde','de pantano','rúnica','rocosa','salvaje','abisal'][KT.indexOf(m.key)]})`:`Tirar (${m.cost} monedas)`,busy||!can(k))}${m.key?`<p>Barra de suerte ${luck}/${LUCK[m.key]}${luck>=LUCK[m.key]?' · ¡LLENA! Más posibilidad de raros':''}</p><div class="bar"><i style="width:${luck/LUCK[m.key]*100}%;background:#e8b23a"></i></div>`:''}${S.tro.x3?btn('tri:'+k,'Tirar x3',busy||(m.key?S[m.key]<3:S.coins<m.cost*3)):''}${m.key?'<br>'+btn('buy:'+m.key,`Comprar 1 llave (${PRICE[m.key]} monedas)`,busy||S.coins<PRICE[m.key]):''}${S.inf?'<p><b>Modo creador: elige qué te toca</b></p>'+ws.map(([id])=>btn('pick:'+id,T[id][0],busy)).join(''):''}<br><small>${ws.map(([id,w])=>`${T[id][0]} ${Math.round(w/tot*100)}%`).join(' · ')}</small></div>`},
+return`<div class="temple">${win}<h2>Iglesia de las almas</h2><div class="soul">✦ ${S.spirit}<small>monedas espirituales</small></div></div><h2>Altar de cambios</h2>`+ex.map(([to,from,n,a])=>`<div class="trade"><span style="--c:${col(from)}">${n} ${nm[from]}</span><i>➜</i><span style="--c:${col(to)}">1 ${nm[to]}</span>${btn(a,'Cambiar',S[from]<n)}${btn(a.replace('ex:','exall:'),'Todas ('+Math.floor(S[from]/n)+')',S[from]<n)}</div>`).join('')+`<h2>Ofrendas</h2><div class="offer">`+Object.keys(S.inv).map(Number).filter(id=>S.inv[id]>0&&(id%100<47||id%100>55&&id%100<66||id%100>72&&id%100<83)).map(id=>`<div class="niche">${pic(id)}<b>${T[id][0]} ×${S.inv[id]}</b><small>${RAR[tier(id)]} · Nivel ${zone(id)}</small><em class="r${tier(id)}">+${VAL(id)} ✦</em>${btn('sell:'+id,sell===id?'¿Seguro?':'Ofrendar 1',total<2)}${btn('all:'+id,sell===-id-100?'¿Seguro?':`Todos ×${S.inv[id]}`,total<2)}</div>`).join('')+'</div>'},
+mis:()=>{const l=missions(),bang='<span class="bang">!</span>';return btn('dt',(openT?'▲':'▼')+' 🏆 Trofeos'+(TROPHIES.some(t=>!t.quiet&&!t.got()&&t.ok())?bang:''),false,'drop')+(openT?shop()+trophies():'')+btn('dmis',(openM?'▲':'▼')+' 📜 Misiones'+(l.some(q=>!q.done&&q.p>=goal(q.t))?bang:''),false,'drop')+(openM?`<p>Nuevas misiones en ${60-new Date().getMinutes()} min</p>`+l.map((q,i)=>`<div class="card"><b>${GOALS[q.t][0]}: ${q.p}/${goal(q.t)}</b><br>Premio: ${q.r} llave(s) ${KN[Math.min(5,Math.floor(S.done/5))]}<br>${!q.done&&q.p>=goal(q.t)?'<span class="bang">!</span>':''}${btn('claim:'+i,q.done?'Cobrada':'Cobrar',q.done||q.p<goal(q.t))}</div>`).join(''):'')},
+gacha:()=>{const k=gi,m=M[k],ws=weights(m),tot=ws.reduce((t,x)=>t+x[1],0),luck=m.key?S.pity[m.key]:0;return`<p>${got.length?'':'Cambia de máquina con las flechas'}</p><div class="row pop">${got.map(id=>`<div>${pic(id)}<br><b>¡${T[id][0]}!</b></div>`).join('')}</div><div class="card k-${m.key||'coin'}"><div class="row" style="align-items:center">${btn('g:-1','◀',busy)}<div><b>${m.n}</b><div class="gm" id="g${k}">${machine(m.c,m.key)}</div></div>${btn('g:1','▶',busy)}</div><p>${M.map((_,j)=>j===k?'●':'○').join(' ')}</p>${btn('p'+k,k===0&&S.free?'Tirada gratis':m.key?`Tirar (1 llave ${['verde','de pantano','rúnica','rocosa','salvaje','abisal'][KT.indexOf(m.key)]})`:`Tirar (${m.cost} monedas)`,busy||!can(k))}${m.key?`<p>Barra de suerte ${luck}/${LUCK[m.key]}${luck>=LUCK[m.key]?' · ¡LLENA! Más posibilidad de raros':''}</p><div class="bar"><i style="width:${luck/LUCK[m.key]*100}%;background:#e8b23a"></i></div>`:''}${S.tro.x3?btn('tri:'+k,'Tirar x3',busy||(m.key?S[m.key]<3:S.coins<m.cost*3)):''}${m.key?'<br>'+btn('buy:'+m.key,`Comprar 1 llave (${PRICE[m.key]} monedas)`,busy||S.coins<PRICE[m.key])+btn('buyall:'+m.key,`Comprar todas (${Math.floor(S.coins/PRICE[m.key])})`,busy||S.coins<PRICE[m.key]):''}${S.inf?'<p><b>Modo creador: elige qué te toca</b></p>'+ws.map(([id])=>btn('pick:'+id,T[id][0],busy)).join(''):''}<br><small>${ws.map(([id,w])=>`${T[id][0]} ${Math.round(w/tot*100)}%`).join(' · ')}</small></div>`},
 team:()=>`<div class="card">${btn('ord',(ordOpen?'▲':'▼')+' Orden de batalla '+S.team.length+'/3')}${ordOpen?S.team.map((id,i)=>`<div class="slot"><b>${i+1}º</b>${pic(id)}<span>${T[id][0]}</span>${btn('mv:'+i+':-1','▲',i===0)}${btn('mv:'+i+':1','▼',i===S.team.length-1)}</div>`).join(''):''}</div>`+(Object.keys(S.inv).filter(k=>S.inv[k]>0).map(Number).map(id=>{const s=stats(id),p=T[id],n=inTeam(id);return`<div class="card">${pic(id)}<br><em class="r${tier(id)}">${RAR[tier(id)]}</em><br><b>${p[0]}</b> ×${S.inv[id]} · nv.${lv(id)}<br>${s.hp} vida, ${s.atk} ataque<br><small>${p[3]}: ${p[4]}</small><br>${btn('add:'+id,'Añadir',S.team.length>=3||n>=S.inv[id])}${btn('rem:'+id,'Quitar ('+n+')',!n)}${btn('up:'+id,lv(id)>=10?'Nivel máximo':'Mejorar '+20*lv(id),lv(id)>=10||S.coins<20*lv(id))}</div>`}).join('')||'<p>Haz tu primera tirada.</p>'),
 altar:()=>sec&&S.tro.secret?secretBox():(S.tro.secret?btn('secv','🖤 Combinaciones secretas'):'')+`<div class="altar"><h2>Altar de sangre</h2>${star}<p>Junta 3 iguales e invoca su evolución.</p></div>`+Object.keys(EVOS).map(Number).filter(id=>id!==54||54 in S.inv).map(id=>`<div class="card mini">${pic(id)} → ${EVOS[id].map(x=>x in S.inv?pic(x):'<b class="q">?</b>').join('')}<br><b>${EVOS[id].map(x=>x in S.inv?T[x][0]:'???').join(' o ')}</b><br>${T[id][0]} ${S.inv[id]||0}/3 ${btn('ev:'+id,'Invocar',busy||((S.inv[id]||0)<3&&!canShinyMix([id,id,id])))}</div>`).join(''),
 fight:()=>{const need=lvl*5;return btn('tab:torneo','🏆 MODO TORNEO',false,'cupbtn')+`<div class="row">${btn('l:'+(lvl-1),'◀',!lvl)}<div class="card"><b>Nivel ${lvl+1}</b><br>${ZN[lvl]}</div>${btn('l:'+(lvl+1),'▶',lvl>4)}</div>`+(S.done<need?`<p>Vence al jefe del nivel ${lvl} para abrirlo.</p>`:'')+E.slice(need,need+5).map((e,n)=>{const i=need+n;return`<div class="card"><div class="foe">${i>S.done?'':pic(e[0])}</div><b>${n===4?'Jefe: ':''}${T[e[0]][0]}</b><br><small>${e[1]} vida, ${e[2]} ataque, ${e[3]} monedas<br>Llaves: ${e[7]}<br>${e[5]}: ${e[6]}</small><br>${btn('go:'+i,i>S.done?'Bloqueado':'Luchar',i>S.done||!S.team.length)}</div>`}).join('')}};
@@ -1464,7 +1529,7 @@ const TROPHIES=[
 {n:'Rey de la Selva',d:'Desbloquea Lobo, Oso, Zarigüeya, Cervatillo y Jabato',r:'Dos Leones míticos',got:()=>S.tro.king,ok:()=>[29,30,8,32,36].every(i=>i in S.inv)},
 {n:'Velocista',d:'Derrota a un rival con 2 ataques o menos',r:'Botón X2 de velocidad',got:()=>S.tro.x2,ok:()=>S.quick},
 ...[500,2000,6000,20000,40000,90000].map((c,n)=>({n:`Nivel ${n+1} completado`,d:`Vence al jefe del nivel ${n+1}`,r:`${c} monedas`,coins:c,got:()=>S.tro['n'+n],ok:()=>S.done>=5*(n+1)})),
-{n:'Cada 100 tiradas',d:'Reclama un Henry por cada 100 tiradas de gacha',quiet:true,get r(){return`Un Henry (llevas ${S.pulls||0} tiradas; disponibles: ${Math.max(0,Math.floor((S.pulls||0)/100)-henryN())})`},got:()=>false,ok:()=>Math.floor((S.pulls||0)/100)>henryN()}];
+{n:'100 tiradas',d:'Haz 100 tiradas de gacha',henry:true,get r(){return`Henry (llevas ${S.pulls||0} tiradas); después se puede comprar en exclusivos`},got:()=>S.tro.henry,ok:()=>(S.pulls||0)>=100}];
 let openT=false,openM=false;
 const trophies=()=>TROPHIES.map((t,i)=>{const got=t.got(),ok=t.ok(),hide=t.secret&&!got&&!ok;return`<div class="card">${ok&&!got&&!t.quiet?'<span class="bang">!</span>':''}<b>${hide?'Trofeo secreto ???':t.n}</b><br><small>${hide?'Pista: enfrenta tu Mantis contra enemigos poderosos':t.d}<br>Recompensa: ${hide?'???':t.r}</small><br>${got?'<b>✔ Conseguido</b>':t.secret?(ok?'<b>Ve al Altar de sangre…</b>':''):btn('tro:'+i,ok?'Reclamar':'Bloqueado',!ok)}</div>`}).join('');
 const pending=()=>missions().some(q=>!q.done&&q.p>=goal(q.t))||TROPHIES.some(t=>!t.quiet&&!t.got()&&t.ok());
@@ -1495,7 +1560,7 @@ v.innerHTML=`${S.tro.x2?btn('fast',S.fast?'X2 activado':'X2 desactivado'):''}<di
 function anim(id,c){const n=$('#'+id);if(!n)return;n.classList.remove(c);n.offsetWidth;n.classList.add(c)}
 function hp(id,val,max,txt,col='#fff'){const n=$('#'+id);if(!n)return;$('#'+id+'b').style.width=val/max*100+'%';$('#'+id+'t').textContent=val+'/'+max;const s=document.createElement('b');s.className='num';s.style.color=col;s.textContent=txt;n.parentNode.append(s);setTimeout(()=>s.remove(),900)}
 async function shout(id,title,text,cls,t=2400){const x=document.createElement('div');x.className='shout '+cls;x.innerHTML=`<div class="who"><i></i><i></i><i></i>${pic(id)}</div><h2>${title}</h2><p>${text}</p>`;document.body.append(x);await new Promise(r=>{const k=document.createElement('button');k.textContent='Continuar';k.onclick=r;x.append(k)});x.remove()}
-function HITS(fx,b,p,max){return {double:[.9,.9],dive:[1.8],swarm:[.6*b.team.reduce((t,q)=>t+(q.hp?q.atk:0),0)/p.atk],song:[.8],horn:[2.3],scythe:[1.7],frenzy:[b.ehp<max/2?3.4:1.5],acid:[1.2],kick:[Math.random()<.5?3.5:1.4],jelly:[.8],grow:[1.2],tide:[1.3],hug:[1.2],bite:[3.2],deep:[1+p.hp/p.max],paral:[1.5],lethal:[2],roll:[.7,1,1.3],devour:[2.5],vamp:[1.6],maul:[1.5],legs:Array(8).fill(.35),sting:[1.2],ram:[1.5+.5*(p.ram=(p.ram||0)+1)],sky:[2.3],rush:[p.hp<p.max/2?3.5:2],tox:[1.3],feast:[1.8],stun2:[1],revenge:[3.5],newt:[1.6],axo:[2.2],holy:[3],roar:[2],manti:[3],griffin:[4],ostrich:[.55,.55,.55,.55,.55],lives:[1.5],chaos:[.5+Math.random()*5],raft:[1],scraps:[1],bomb:[1],patience:[1.5+.4*Math.min(10,b.n-(p.last||0))],relay:[1.5],trade:[1],fish:[2],night:Array(Math.max(1,Math.min(8,b.n))).fill(.6),zero:[2],mud:[1],tongue:[2],phoenix:[3],storm:[.9,.9,.9,.9,.9],punch:[6],copy:[2*Math.max(...b.team.map(q=>q.atk))/p.atk],splash:[2],supreme:[5],flock:Array(b.team.filter(q=>q.hp).length).fill(.9),ink:[1.4],nap:[],echo:[1.5],bleed:[1.1,1.1,1.1],gulp:[2],crush:[2.5],wall:[1],pod:[Math.min(5,2+.5*(b.uses||0))],saw:[2.2],huddle:[1],glacier:[3],alpha:[2.4],quake:[2.4],pincer:[1.8,1.8],spiral:[1.3,1.3],drop:[1],stampede:[5]}[fx]||[1]}
+function HITS(fx,b,p,max){return {double:[.9,.9],dive:[1.8],swarm:[.6*b.team.reduce((t,q)=>t+(q.hp?q.atk:0),0)/p.atk],song:[.8],horn:[2.3],scythe:[1.7],frenzy:[b.ehp<max/2?3.4:1.5],acid:[1.2],kick:[Math.random()<.5?3.5:1.4],jelly:[.8],grow:[1.2],tide:[1.3],hug:[1.2],bite:[3.2],deep:[1+p.hp/p.max],paral:[1.5],lethal:[2],roll:[.7,1,1.3],devour:[2.5],vamp:[1.6],maul:[1.5],legs:Array(8).fill(.35),sting:[1.2],ram:[1.5+.5*(p.ram=(p.ram||0)+1)],sky:[2.3],rush:[p.hp<p.max/2?3.5:2],tox:[1.3],feast:[1.8],stun2:[1],revenge:[3.5],newt:[1.6],axo:[2.2],holy:[3],roar:[2],manti:[3],griffin:[4],ostrich:[.55,.55,.55,.55,.55],lives:[1.5],chaos:[.5+Math.random()*5],raft:[1],scraps:[1],bomb:[1],patience:[1.5+.4*Math.min(10,b.n-(p.last||0))],relay:[1.5],trade:[1],fish:[2],night:Array(Math.max(1,Math.min(8,b.n))).fill(.6),zero:[2],mud:[1],tongue:[2],phoenix:[3],storm:[.9,.9,.9,.9,.9],punch:[6],copy:[2*Math.max(...b.team.map(q=>q.atk))/p.atk],splash:[2],supreme:[5],flock:Array(b.team.filter(q=>q.hp).length).fill(.9),ink:[1.4],nap:[],echo:[1.5],bleed:[1.1,1.1,1.1],gulp:[2],crush:[2.5],wall:[1],pod:[Math.min(5,2+.5*(b.uses||0))],saw:[2.2],huddle:[1],glacier:[2],alpha:[2.4],quake:[2.4],pincer:[1.8,1.8],spiral:[1.3,1.3],drop:[1],stampede:[5]}[fx]||[1]}
 function EFFECTS(fx,b,p,max,total,heal,hitFoe){
 if(fx==='stun2')b.stun=2;
 if(fx==='silence')b.mute=5;
@@ -1520,8 +1585,8 @@ if(fx==='crush'){b.vuln=Math.min(1.8,b.vuln+.1);b.eatk*=.9}
 if(fx==='wall'){b.walls=(b.walls||0)+1;b.team.forEach(q=>{if(q.hp){if(b.walls<3){const x=Math.round(q.max*.25);q.max+=x;q.hp+=x}else heal(q,q.max*.2)}})}
 if(fx==='saw')b.pierceN=4;
 if(b.pierceN)b.pierceN--;
-if(fx==='huddle')b.immune=2;
-if(fx==='glacier')b.eatk=Math.max(.4,b.eatk*.65);
+if(fx==='huddle')b.immune=1;
+if(fx==='glacier')b.eatk=Math.max(.65,b.eatk*.85);
 if(fx==='mud')b.team.forEach(q=>heal(q,q.max*.25));
 if(fx==='tongue')heal(p,total);
 if(fx==='phoenix')b.team.forEach(q=>q.hp||(q.hp=Math.round(q.max*.5)));
@@ -1679,14 +1744,17 @@ if(c==='all'){if(sell!==-id-100){sell=-id-100;return render()}sell=-1;let n=S.in
 if(c==='sell'){if(sell!==id){sell=id;return render()}sell=-1;if(!S.inv[id])return;S.inv[id]--;S.spirit+=VAL(id);while(inTeam(id)>S.inv[id])S.team.splice(S.team.indexOf(id),1);if(!S.team.length)S.team.push(+Object.keys(S.inv).find(k=>S.inv[k]>0));prog('sac');beep(660,.3);save();return render()}
 if(c==='buy'){if(S.coins>=PRICE[x]){S.coins-=PRICE[x];S[x]++;beep(880,.3);save()}return render()}
 if(c==='pick'){if(!S.inf)return;S.inv[id]=(S.inv[id]||0)+1;if(S.team.length<3)S.team.push(id);got=[id];beep(990,.3);save();render();return scrollTo(0,0)}
-if(c==='ex'){if(x==='keys'&&S.spirit>=8){S.spirit-=8;S.keys++}else if(x==='swamp'&&S.spirit>=60){S.spirit-=60;S.swamp++}else if(x==='ten'&&S.keys>=10){S.keys-=10;S.swamp++}else if(x==='sr'&&S.swamp>=10){S.swamp-=10;S.rune++}else if(x==='rr'&&S.rune>=10){S.rune-=10;S.rock++}else if(x==='dw'&&S.wild>=10){S.wild-=10;S.deep++}else if(x==='wr'&&S.rock>=10){S.rock-=10;S.wild++}beep(880,.3);save();return render()}
+if(c==='ex'||c==='exall'){trade(x,c==='exall');return render()}
+if(c==='buyall'){const t=Math.floor(S.coins/PRICE[x]);if(t>0){S.coins-=t*PRICE[x];S[x]+=t;beep(880,.3);save()}return render()}
+if(a==='shop'){openS=!openS;return render()}
+if(c==='xbuy'){if(SHOP[id]&&id in S.inv&&S.coins>=SHOP[id]){S.coins-=SHOP[id];S.inv[id]++;if(S.team.length<3)S.team.push(id);beep(990,.4);save()}return render()}
 if(c==='tro'){const t=TROPHIES[id];if(t.got()||!t.ok())return render();let art=9,txt='';
 if(id===0){S.tro.triton=true;S.inv[47]=(S.inv[47]||0)+1;if(S.team.length<3)S.team.push(47);art=47;txt='<b>Rama evolutiva</b>: has conseguido las dos evoluciones del Renacuajo. Recibes el <b>Tritón</b>.'}
 if(id===1){S.tro.x3=true;txt='<b>Novato estancado</b>: reuniste a los seis a nivel 10. Ahora puedes <b>tirar de 3 en 3</b>.'}
 if(id===3){S.tro.king=true;S.inv[50]=(S.inv[50]||0)+2;for(let n=0;n<2&&S.team.length<3;n++)S.team.push(50);art=50;txt='<b>Rey de la Selva</b>: tienes al Lobo, Oso, Zarigüeya, Cervatillo y Jabato. Recibes <b>dos Leones míticos</b>.'}
 if(id===4){S.tro.x2=true;txt='<b>Velocista</b>: venciste a un rival con 2 ataques o menos. Se desbloquea el botón <b>X2</b> de velocidad.';art=1}
 if(t.coins){S.tro['n'+(id-5)]=true;S.coins+=t.coins;art=50;txt=`<b>${t.n}</b>: ganas <b>${t.coins} monedas</b>.`}
-if(t.quiet){S.henryN=henryN()+1;S.tro.henry=true;S.inv[54]=(S.inv[54]||0)+1;if(S.team.length<3)S.team.push(54);art=54;txt='<b>100 tiradas más</b>: recibes un <b>Henry</b>. En las combinaciones secretas, júntalo con dos Mosasaurios para conseguir a <b>Henry Supreme</b>.'}
+if(t.henry){S.tro.henry=true;S.inv[54]=(S.inv[54]||0)+1;if(S.team.length<3)S.team.push(54);art=54;txt='<b>100 tiradas</b>: recibes un <b>Henry</b>. En las combinaciones secretas, júntalo con dos Mosasaurios para conseguir a <b>Henry Supreme</b>.'}
 save();render();beep(660,.2);setTimeout(()=>beep(880,.2),200);setTimeout(()=>beep(1180,.6),400);
 return shout(art,'🏆 ¡Trofeo conseguido!',txt,'trophy')}
 if(c==='mv'){const i=id,j=i+Number(a.split(':')[2]);if(S.team[j]!==undefined)[S.team[i],S.team[j]]=[S.team[j],S.team[i]];save();return render()}
@@ -1739,7 +1807,7 @@ if(c==='go'&&B.block>=0){const b=B;b.busy=true;fightView();beep(220,1.4);shout(E
 });
 render();
 // actualizaciones: SUBE VER en 1 cada vez que cambies el juego
-const VER=20,SITE='https://alexsantaboix-a11y.github.io/Gacha/';
+const VER=22,SITE='https://alexsantaboix-a11y.github.io/Gacha/';
 if(globalThis.window&&globalThis.location){
 if(WEB){
  if(window.parent!==window)window.parent.postMessage({gachaVer:VER},'*');
